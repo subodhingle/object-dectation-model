@@ -9,7 +9,8 @@ import numpy as np
 
 from config.settings import (
     CAMERA_SOURCE, CAMERA_WIDTH, CAMERA_HEIGHT, CAMERA_FPS,
-    YOLO_MODEL, CONFIDENCE_THRESHOLD, DEVICE,
+    YOLO_MODEL, NANODET_MODEL, CONFIDENCE_THRESHOLD, DEVICE,
+    DETECTOR_BACKEND,
     FACE_ENCODINGS_PATH, FACE_RECOGNITION_TOLERANCE,
     MAX_AGE, MIN_HITS, IOU_THRESHOLD_TRACKER,
     PID_KP_YAW, PID_KD_YAW, PID_KP_FORWARD, PID_KD_FORWARD,
@@ -18,21 +19,25 @@ from config.settings import (
     SWARM_ENABLED, SWARM_PORT, SWARM_BROADCAST_IP, DRONE_ID,
     DISPLAY_VIDEO, DISPLAY_FPS,
     LOG_LEVEL, LOG_FILE,
-    TEST_MODE,
+    TEST_MODE, LIDAR_ENABLED,
 )
 from camera.video_stream import VideoStream
 from camera.camera_selector import choose_camera as _choose_camera
 from detection.yolo_detector import YOLODetector
+from detection.nanodet_detector import NanoDetDetector
 from detection.face_detector import FaceDetector
 from detection.target_lock import TargetLockSystem, choose_target_group
 from tracking.deep_sort_tracker import MultiTargetTracker
 from tracking.pid_controller import DroneTargetFollower
 from tracking.follow_engine import FollowEngine
+from tracking.kalman_bbox import BBoxKalmanFilter
 from control.mavlink_controller import MAVLinkController
 from swarm.drone_node import DroneNode
 from utils.logger import setup_logger
 from utils.remote_lock import RemoteLockServer
 from utils.hud import OptimisticHUD
+from utils.recorder import Recorder
+from utils.profiler import Profiler
 from sensors.sensor_hub import SensorHub
 
 
@@ -47,7 +52,12 @@ class DroneAISystem:
         self.logger.info(f"Camera source: {cam_src}  {cam_w}x{cam_h}")
 
         self.video_stream    = VideoStream(cam_src, cam_w, cam_h, CAMERA_FPS)
-        self.detector        = YOLODetector(YOLO_MODEL, CONFIDENCE_THRESHOLD, DEVICE)
+        # Detector — NanoDet or YOLO based on settings
+        if DETECTOR_BACKEND == "nanodet":
+            self.detector = NanoDetDetector(NANODET_MODEL, CONFIDENCE_THRESHOLD, DEVICE)
+        else:
+            self.detector = YOLODetector(YOLO_MODEL, CONFIDENCE_THRESHOLD, DEVICE)
+        self.logger.info(f"Detector: {DETECTOR_BACKEND}")
         self.face_detector   = FaceDetector(FACE_ENCODINGS_PATH, FACE_RECOGNITION_TOLERANCE)
         self.tracker         = MultiTargetTracker(MAX_AGE, MIN_HITS, IOU_THRESHOLD_TRACKER)
         self.target_follower = DroneTargetFollower(
@@ -74,6 +84,15 @@ class DroneAISystem:
 
         # Sensor hub — gyro + lidar (simulated in TEST_MODE, MAVLink when connected)
         self._sensor_hub = SensorHub(mavlink_ctrl=None, test_mode=TEST_MODE)
+
+        # Recorder — press V to start/stop
+        self._recorder = Recorder(cam_w, cam_h, CAMERA_FPS)
+
+        # Profiler — per-component timing overlay
+        self._profiler = Profiler()
+
+        # Kalman filter for locked target bbox smoothing
+        self._kalman = BBoxKalmanFilter(process_noise=1e-2, measurement_noise=5e-2)
 
         # HUD
         self._hud     = OptimisticHUD(cam_w, cam_h)
@@ -150,9 +169,11 @@ class DroneAISystem:
                 time.sleep(0.005)
                 continue
             try:
-                detections = self.detector.detect(frame)
-                tracks     = self.tracker.update(detections, frame)
-                faces      = self.face_detector.recognize_faces(frame)
+                with self._profiler.measure("detection"):
+                    detections = self.detector.detect(frame)
+                with self._profiler.measure("tracking"):
+                    tracks     = self.tracker.update(detections, frame)
+                faces = []
                 with self._lock:
                     self._last_detections = detections
                     self._last_tracks     = tracks
@@ -213,6 +234,19 @@ class DroneAISystem:
             self.target_track_id = self._lock_system.locked_track_id
             locked_track = self._lock_system.get_locked_track(tracks)
 
+            # ── Kalman smooth locked bbox ─────────────────────────────────────
+            if locked_track is not None:
+                smoothed_bbox = self._kalman.update(locked_track['bbox'])
+                locked_track  = dict(locked_track, bbox=smoothed_bbox)
+            else:
+                predicted = self._kalman.predict()
+                if predicted and self._lock_system.anti_drone:
+                    # Use Kalman prediction when YOLO loses target briefly
+                    locked_track = {'track_id': self.target_track_id,
+                                    'bbox': predicted, 'class': None}
+                else:
+                    self._kalman.reset()
+
             # ── HUD event triggers ────────────────────────────────────────────
             cur_id = self.target_track_id
             if cur_id != prev_id:
@@ -235,7 +269,11 @@ class DroneAISystem:
             velocities = (0.0, 0.0, 0.0)
             if self.target_track_id is not None:
                 if locked_track:
-                    velocities = self.follow_engine.update(locked_track, self._cam_w, self._cam_h)
+                    with self._profiler.measure("pid"):
+                        velocities = self.follow_engine.update(
+                            locked_track, self._cam_w, self._cam_h,
+                            sensor_data=self._sensor_hub.get().to_dict()
+                        )
                     yaw, fwd, vert = velocities
                     if self.mavlink_enabled:
                         self.mavlink.send_velocity_command(fwd, 0, -vert, yaw)
@@ -260,19 +298,28 @@ class DroneAISystem:
                     _disp_fps_counter = 0
                     _disp_fps_t       = now
 
-                frame = self._hud.draw(
-                    frame,
-                    tracks=tracks,
-                    locked_track=locked_track,
-                    follow_enabled=self.follow_engine.enabled,
-                    velocities=velocities,
-                    cam_fps=cam_fps,
-                    display_fps=_display_fps,
-                    test_mode=TEST_MODE,
-                    remote_ip=self._remote_ip,
-                    telemetry=self.mavlink.get_telemetry() if self.mavlink_enabled else None,
-                    sensor_data=self._sensor_hub.get().to_dict(),
-                )
+                with self._profiler.measure("hud"):
+                    frame = self._hud.draw(
+                        frame,
+                        tracks=tracks,
+                        locked_track=locked_track,
+                        follow_enabled=self.follow_engine.enabled,
+                        velocities=velocities,
+                        cam_fps=cam_fps,
+                        display_fps=_display_fps,
+                        test_mode=TEST_MODE,
+                        remote_ip=self._remote_ip,
+                        telemetry=self.mavlink.get_telemetry() if self.mavlink_enabled else None,
+                        sensor_data=self._sensor_hub.get().to_dict(),
+                    )
+
+                # Profiler overlay
+                frame = self._profiler.draw(frame)
+
+                # Recorder
+                if self._recorder.recording:
+                    self._recorder.write(frame, tracks, locked_track,
+                                         velocities, self._sensor_hub.get().to_dict())
 
                 # Scale to fullscreen resolution
                 rect = cv2.getWindowImageRect("Drone AI System")
@@ -298,15 +345,25 @@ class DroneAISystem:
             elif key == ord('r'):
                 self._lock_system.unlock()
                 self.target_follower.reset()
+                self._kalman.reset()
                 self.logger.info("Target unlocked")
             elif key == ord('f'):
                 self.follow_engine.toggle()
+            elif key == ord('v'):
+                if self._recorder.recording:
+                    self._recorder.stop()
+                else:
+                    self._recorder.start()
+            elif key == ord('p'):
+                self._profiler.enabled = not self._profiler.enabled
 
     def stop(self):
         self.running = False
         self.video_stream.stop()
         self._remote.stop()
         self._sensor_hub.stop()
+        if self._recorder.recording:
+            self._recorder.stop()
         if self.swarm_node:
             self.swarm_node.stop()
         if self.mavlink:
@@ -329,6 +386,21 @@ def main():
                            camera_width=cam_w,
                            camera_height=cam_h)
     system._lock_system.select_target_group(target_group)
+
+    # ── LiDAR choice ──────────────────────────────────────────────────────────
+    print("\n┌──────────────────────────────────────────┐")
+    print("│         LIDAR DISTANCE SENSOR            │")
+    print("├──────────────────────────────────────────┤")
+    print("│  1. LiDAR connected  (MAVLink/serial)    │")
+    print("│  2. No LiDAR         (bbox area proxy)   │")
+    print("└──────────────────────────────────────────┘")
+    lidar_choice = input("\nEnter choice [1-2] (default=2): ").strip()
+    use_lidar = (lidar_choice == "1") or LIDAR_ENABLED
+    system.follow_engine.lidar_enabled = use_lidar
+    if use_lidar:
+        print("  → LiDAR ON — forward PID uses validated distance\n")
+    else:
+        print("  → LiDAR OFF — forward PID uses bbox area estimate\n")
 
     try:
         system.start()

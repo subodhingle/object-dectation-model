@@ -1,0 +1,36 @@
+[
+  {
+    "t": 1774767394.849,
+    "locked_id": null,
+    "n_tracks": 0,
+    "tracks": [],
+    "vel": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sensor": {
+      "roll": -3.17,
+      "pitch": -2.26,
+      "yaw": 216.9,
+      "lidar_dist": 3.02
+    }
+  },
+  {
+    "t": 1774767394.984,
+    "locked_id": null,
+    "n_tracks": 0,
+    "tracks": [],
+    "vel": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sensor": {
+      "roll": -3.5,
+      "pitch": -2.14,
+      "yaw": 219.4,
+      "lidar_dist": 3.06
+    }
+  }
+]

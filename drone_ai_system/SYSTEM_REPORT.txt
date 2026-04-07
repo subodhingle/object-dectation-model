@@ -1,0 +1,722 @@
+================================================================================
+  AI-BASED AUTONOMOUS DRONE SYSTEM — COMPLETE SYSTEM REPORT
+  Project: object detection model
+  GPU: NVIDIA RTX 3050 Laptop (CUDA 12.8)
+  Total: 35 Python files | ~4,200 lines of code
+================================================================================
+
+================================================================================
+SECTION 1 — OVERALL WORKFLOW
+================================================================================
+
+The system runs three parallel threads:
+
+  Thread 1 — Camera Capture (CamCapture)
+    Reads frames from USB camera at 30fps using MJPG codec.
+    Stores only the latest frame in a thread-safe buffer.
+    Applies image enhancement (unsharp mask + contrast boost) per frame.
+
+  Thread 2 — Detection Worker (background)
+    Reads the latest frame from the camera buffer.
+    Runs YOLO/NanoDet object detection on GPU.
+    Runs DeepSORT multi-object tracker.
+    Writes results to a shared thread-safe state.
+    Never blocks the display thread.
+
+  Thread 3 — Main Loop (display + control)
+    Reads latest frame + detection results.
+    Applies Kalman filter smoothing on locked target bbox.
+    Computes PID velocities via FollowEngine.
+    Sends MAVLink velocity commands to flight controller.
+    Draws HUD overlay and displays fullscreen.
+    Handles keyboard input and mouse click-to-lock.
+
+  Thread 4 — SensorHub (50Hz)
+    Reads gyro + LiDAR from MAVLink or serial.
+    Provides roll/pitch/yaw/rates + lidar_dist to HUD and FollowEngine.
+
+  Thread 5 — RemoteLockServer (UDP:9000)
+    Listens for JSON lock/unlock commands from remote devices.
+
+Full pipeline per frame:
+  Camera → Enhancement → [Detection Thread: YOLO → DeepSORT]
+                       → [Main Thread: Kalman → TargetLock → FollowEngine(PID+LiDAR) → MAVLink]
+                       → [HUD → Profiler → Recorder → Display]
+
+
+================================================================================
+SECTION 2 — MODULE BREAKDOWN
+================================================================================
+
+--------------------------------------------------------------------------------
+MODULE: config/settings.py
+--------------------------------------------------------------------------------
+Purpose : Single source of truth for all tunable parameters.
+          Change values here — no code edits needed elsewhere.
+
+Key settings:
+  CAMERA_SOURCE       = 0 or 1 (USB camera index)
+  CAMERA_WIDTH/HEIGHT = 1280x720
+  CAMERA_FPS          = 30
+
+  DETECTOR_BACKEND    = "nanodet" or "yolo"
+  YOLO_MODEL          = path to .pt weights file
+  NANODET_MODEL       = path to .onnx model file
+  CONFIDENCE_THRESHOLD= 0.35 (lower = more detections, more false positives)
+  DEVICE              = "cuda" (RTX 3050) or "cpu"
+
+  PID_KP_YAW/KD_YAW   = 0.35 / 0.25  (yaw axis gains)
+  PID_KP_FORWARD/KD   = 0.20 / 0.18  (forward axis gains)
+  PID_KP_VERTICAL/KD  = 0.28 / 0.20  (vertical axis gains)
+
+  LIDAR_ENABLED       = False (True = use LiDAR for forward PID)
+  LIDAR_TARGET_DIST   = 2.0 metres (desired follow distance)
+
+  MAVLINK_CONNECTION  = "udp:127.0.0.1:14551"
+  TEST_MODE           = True (False = live drone with MAVLink)
+
+--------------------------------------------------------------------------------
+MODULE: camera/video_stream.py  —  VideoStream class
+--------------------------------------------------------------------------------
+Purpose : Zero-latency camera capture with image enhancement.
+
+How it works:
+  - Opens camera with DirectShow (CAP_DSHOW) backend on Windows
+  - Sets MJPG codec to reduce USB bandwidth and latency
+  - Sets buffer size = 1 to always get the newest frame
+  - Runs capture in a background thread (CamCapture)
+  - Main thread calls read() and gets the latest frame instantly (no blocking)
+  - Applies unsharp mask sharpening + contrast boost on every captured frame
+  - Auto-reconnects if camera disconnects
+  - Runs quality check on startup: measures sharpness, brightness, actual FPS
+
+Key methods:
+  start()           — opens camera, starts capture thread, runs quality check
+  read()            — returns (True, frame) instantly from buffer
+  get_capture_fps() — returns rolling average capture FPS
+  stop()            — releases camera
+
+--------------------------------------------------------------------------------
+MODULE: camera/camera_selector.py  —  choose_camera()
+--------------------------------------------------------------------------------
+Purpose : Scans camera IDs 0-9, measures quality, shows selection menu.
+
+How it works:
+  - Opens each camera ID briefly, grabs 8 frames
+  - Measures sharpness (Laplacian variance) and brightness
+  - Displays a menu with quality bars
+  - Returns (source, width, height) for VideoStream
+
+--------------------------------------------------------------------------------
+MODULE: detection/yolo_detector.py  —  YOLODetector class
+--------------------------------------------------------------------------------
+Purpose : YOLOv8 object detection on GPU with FP16 inference.
+
+How it works:
+  - Loads YOLOv8 model via ultralytics library
+  - Auto-falls back to CPU if CUDA not available
+  - Passes half=True to inference call for FP16 (NOT model.half() which breaks fusion)
+  - Returns list of (x1, y1, x2, y2, confidence, class_id) tuples
+
+Key detail:
+  FP16 is passed as inference parameter, not model parameter.
+  model.half() before inference causes dtype mismatch in YOLO's layer fusion.
+  Correct: model(frame, half=True, device="cuda")
+
+--------------------------------------------------------------------------------
+MODULE: detection/nanodet_detector.py  —  NanoDetDetector class
+--------------------------------------------------------------------------------
+Purpose : NanoDet-Plus ONNX detector — faster than YOLO, smaller model (4.2MB).
+
+How it works:
+  - Loads nanodet-plus-m_416.onnx via onnxruntime
+  - Uses CUDAExecutionProvider if cuDNN available, else CPU
+  - Letterbox-resizes input to 416x416 maintaining aspect ratio
+  - Normalizes with ImageNet mean/std
+  - Postprocesses: extracts boxes + class scores, applies per-class NMS
+  - Returns same format as YOLODetector: (x1,y1,x2,y2,conf,cls)
+
+Switch between detectors: set DETECTOR_BACKEND in settings.py
+
+--------------------------------------------------------------------------------
+MODULE: detection/target_classes.py
+--------------------------------------------------------------------------------
+Purpose : Class ID definitions for VisDrone dataset + COCO fallback.
+
+VisDrone 10 classes (IDs 0-9):
+  0=pedestrian, 1=people, 2=bicycle, 3=car, 4=van,
+  5=truck, 6=tricycle, 7=awning-tricycle, 8=bus, 9=motor
+
+Target groups (shown in startup menu):
+  Person       → [0, 1]
+  Vehicle      → [3, 4, 5, 8]
+  Two-Wheeler  → [2, 6, 7, 9]
+  Anti-Drone   → None (all classes, optical tracker activates)
+  All Objects  → None
+
+THREAT_LEVEL dict maps class IDs to LOW/MED/HIGH for anti-drone mode.
+
+
+--------------------------------------------------------------------------------
+MODULE: detection/target_lock.py  —  TargetLockSystem class
+--------------------------------------------------------------------------------
+Purpose : Manages which target the drone is following.
+          Handles auto-lock, click-to-lock, lock persistence, anti-drone mode.
+
+How it works:
+  - Maintains locked_track_id (the DeepSORT track ID being followed)
+  - filter_detections() — keeps only detections matching the selected class group
+  - auto_lock()         — picks the track closest to frame center
+  - click_lock()        — locks onto whichever track bbox contains the click point
+  - validate()          — checks if locked track is still alive in current tracks
+  - get_locked_track()  — returns the full track dict for the locked ID
+
+Anti-drone mode:
+  - When group = "Anti-Drone", activates OpticalTracker + ThreatAssessor
+  - update_optical() runs LK optical flow every display frame
+  - validate() returns True if optical tracker is active (keeps lock even when
+    YOLO misses the target)
+  - get_threat() returns speed, heading, threat level, predicted position
+
+--------------------------------------------------------------------------------
+MODULE: tracking/deep_sort_tracker.py  —  MultiTargetTracker class
+--------------------------------------------------------------------------------
+Purpose : Multi-object tracking with persistent IDs across frames.
+
+How it works:
+  - Uses DeepSORT algorithm: Kalman filter + MobileNet appearance embedder
+  - Kalman filter predicts track position between detections
+  - MobileNet extracts 128-dim appearance features per detection
+  - Hungarian algorithm matches detections to existing tracks
+  - Tracks confirmed after n_init=3 consecutive detections
+  - Tracks deleted after max_age=30 frames without detection
+  - GPU embedder: embedder_gpu=True, half=True when CUDA available
+
+Output per track: {'track_id': int, 'bbox': (x1,y1,x2,y2), 'class': int}
+
+--------------------------------------------------------------------------------
+MODULE: tracking/kalman_bbox.py  —  BBoxKalmanFilter class
+--------------------------------------------------------------------------------
+Purpose : Smooths the locked target's bounding box coordinates.
+          Sits between DeepSORT output and the PID controller.
+
+How it works:
+  - 8-state constant-velocity Kalman filter
+  - State: [cx, cy, w, h, vcx, vcy, vw, vh]
+  - Measurement: [cx, cy, w, h] from DeepSORT
+  - update() — feeds new detection, returns smoothed bbox
+  - predict() — predicts next position when YOLO loses target briefly
+  - Eliminates frame-to-frame bbox jitter that causes PID oscillation
+
+Why needed:
+  DeepSORT has its own internal Kalman for track association.
+  This second Kalman smooths the final output coordinates seen by the PID.
+  Without it, even a stationary target's bbox jumps ±5px per frame.
+
+--------------------------------------------------------------------------------
+MODULE: tracking/optical_tracker.py  —  OpticalTracker + ThreatAssessor
+--------------------------------------------------------------------------------
+Purpose : Keeps lock on fast-moving targets when YOLO misses frames.
+          Used in Anti-Drone mode.
+
+OpticalTracker — Lucas-Kanade sparse optical flow:
+  seed()   — extracts Shi-Tomasi corner features inside target bbox
+  update() — tracks those points with pyramidal LK optical flow
+           — derives new bbox from centroid of surviving feature points
+           — re-seeds from YOLO every 1.5 seconds when YOLO detects target
+           — declares lock lost if fewer than 4 points survive
+
+ThreatAssessor — velocity history analysis:
+  update()       — records (time, cx, cy) history (last 12 frames)
+  velocity()     — returns (vx, vy) pixels/sec
+  speed()        — scalar speed in pixels/sec
+  heading_deg()  — direction of motion in degrees
+  threat_level() — HIGH/MED/LOW based on speed + size + closing direction
+  predicted_pos()— linear prediction of target position N frames ahead
+
+--------------------------------------------------------------------------------
+MODULE: tracking/pid_controller.py  —  PIDController + DroneTargetFollower
+--------------------------------------------------------------------------------
+Purpose : 3-axis PID control for drone movement.
+
+PIDController — single axis:
+  Features:
+    - Filtered derivative (N=8): prevents bbox noise amplifying into D spikes
+    - Integral anti-windup clamp: prevents slow drift accumulation
+    - Output EMA filter: smooths velocity commands frame-to-frame
+    - Output clamping: hard limits on max velocity
+
+  compute(error) formula:
+    P = Kp * error
+    D = Kd * filtered_derivative(error)   [low-pass filtered]
+    I = Ki * integral(error)              [clamped to ±integral_limit]
+    raw = clip(P + D + I, ±output_limit)
+    output = EMA(raw, alpha=0.30)
+
+DroneTargetFollower — 3 independent PID instances:
+  Axis     Kp    Kd    Output limit  Purpose
+  Yaw      0.35  0.25  ±0.80        Horizontal centering
+  Forward  0.20  0.18  ±0.60        Distance control
+  Vertical 0.28  0.20  ±0.70        Vertical centering
+
+  compute_velocities(bbox, frame_w, frame_h):
+    error_x    = (bbox_center_x - frame_center_x) / (frame_w/2)
+    error_y    = (bbox_center_y - frame_center_y) / (frame_h/2)
+    error_dist = 0.15 - (bbox_area / frame_area)   [desired: 15% of frame]
+
+
+--------------------------------------------------------------------------------
+MODULE: tracking/follow_engine.py  —  FollowEngine class
+--------------------------------------------------------------------------------
+Purpose : Orchestrates all anti-oscillation techniques and feeds PID.
+          The main control loop calls update() every display frame.
+
+Anti-oscillation pipeline (in order):
+  1. Bbox EMA smoothing (BBOX_ALPHA=0.4)
+     Raw bbox from DeepSORT/Kalman is smoothed before PID sees it.
+     Eliminates high-frequency jitter from detection noise.
+
+  2. Per-axis dead zones
+     YAW:  ±10% of frame width  — no yaw command when nearly centered
+     VERT: ±10% of frame height — no throttle when nearly centered
+     DIST: ±3% area error       — no forward command at correct distance
+     Prevents micro-corrections that cause oscillation.
+
+  3. Forward error source selection (LiDAR vs bbox area)
+     If lidar_enabled=True AND sensor_data provided:
+       On-target check: frame center must be inside target bbox
+       If on-target: use lidar_dist for error_dist (±2cm accuracy)
+       If off-target: fall back to bbox area proxy
+     If lidar_enabled=False: always use bbox area proxy
+     Status shows "FOLLOWING (LiDAR)" vs "FOLLOWING" on HUD.
+
+  4. PID compute (DroneTargetFollower)
+     Filtered derivative + anti-windup + output EMA inside PID.
+
+  5. Slew rate limiter
+     YAW:  max 1.2 units/sec change
+     FWD:  max 0.8 units/sec change (slowest — prevents forward overshoot)
+     VERT: max 1.0 units/sec change
+     Prevents instant full-speed commands on new target lock.
+
+  6. Output EMA (OUT_ALPHA=0.45)
+     Final smoothing on velocity output before sending to MAVLink.
+
+  7. Loss hysteresis (LOSS_GRACE=0.4s)
+     When target lost, ramps velocity to zero over 0.4 seconds.
+     Prevents lurch from instant velocity cut.
+
+--------------------------------------------------------------------------------
+MODULE: control/mavlink_controller.py  —  MAVLinkController class
+--------------------------------------------------------------------------------
+Purpose : Connects to ArduCopter flight controller via MAVLink protocol.
+          Reads telemetry, sends velocity commands.
+
+Connection options:
+  UDP (Mission Planner relay): "udp:127.0.0.1:14551"
+  Direct serial:               "COM3"
+  SITL simulator:              "udp:127.0.0.1:14550"
+
+Telemetry parsed (background thread at 50Hz):
+  GLOBAL_POSITION_INT → lat, lon, alt, heading, vx/vy/vz
+  ATTITUDE            → roll, pitch, yaw + angular rates
+  SCALED_IMU2         → accelerometer + gyro raw values
+  DISTANCE_SENSOR     → lidar_dist (rangefinder/LiDAR)
+  SYS_STATUS          → battery voltage + percentage
+  GPS_RAW_INT         → GPS fix type + satellite count
+  HEARTBEAT           → flight mode + armed state
+
+Velocity command (send_velocity_command):
+  Uses MAV_FRAME_BODY_OFFSET_NED with velocity mask
+  vx=forward, vy=right, vz=down, yaw_rate=rad/s
+  Drone must be in GUIDED mode to accept these commands
+
+Other commands: arm(), disarm(), takeoff(alt), land(), return_to_launch(),
+                set_mode(), ensure_guided(), send_position_command()
+
+--------------------------------------------------------------------------------
+MODULE: sensors/sensor_hub.py  —  SensorHub + SensorData
+--------------------------------------------------------------------------------
+Purpose : Unified gyroscope + LiDAR reader running at 50Hz.
+          Abstracts hardware source — same interface regardless of connection.
+
+Source priority:
+  1. MAVLink (when flight controller connected)
+     Reads roll/pitch/yaw from ATTITUDE messages
+     Reads lidar_dist from DISTANCE_SENSOR messages
+     Computes angular rates from position differences
+
+  2. Serial (TFmini-S LiDAR direct connection)
+     9-byte protocol: header 0x59 0x59, distance in cm
+     Converts to metres
+
+  3. Simulated (TEST_MODE, no hardware)
+     Sine-wave animation for UI testing
+     roll = 5*sin(t*0.7), pitch = 3*sin(t*0.5), yaw = (t*20)%360
+     lidar = 2.0 + 1.5*sin(t*0.3)
+
+SensorData fields:
+  roll, pitch, yaw          (degrees)
+  roll_rate, pitch_rate, yaw_rate  (deg/s)
+  accel_x, accel_y, accel_z (m/s²)
+  lidar_dist                (metres, -1 = no sensor)
+  lidar_ok                  (bool)
+  altitude_lidar            (AGL altitude from lidar)
+  tilt_angle                (sqrt(roll²+pitch²))
+
+
+--------------------------------------------------------------------------------
+MODULE: utils/hud.py  —  OptimisticHUD class
+--------------------------------------------------------------------------------
+Purpose : Draws all visual overlays onto the camera frame every display cycle.
+
+Components drawn:
+  Top bar          — System name, FOLLOW ON/OFF, FPS counters
+  Left panel       — MAVLink telemetry (armed, mode, alt, speed, GPS, battery)
+  Right panel      — Sensor data: roll/pitch/yaw/rates, LiDAR distance,
+                     artificial horizon indicator
+  Crosshair        — Animated pulsing reticle at frame center
+  Track boxes      — Dim cyan boxes for all unselected tracks with ID labels
+  Locked target    — Pulsing gold border + green corner brackets
+                     Arrow from frame center to target
+                     Label chip with track ID
+  Ping effect      — Concentric ring burst animation on new lock acquisition
+  Spinner          — Rotating arc animation during target reacquisition
+  Mini-map         — Bottom-right: scaled top-down view with golden path to target
+  Velocity bars    — YAW / FWD / VERT PID output as animated bars
+  Keys hint        — Bottom center: keyboard shortcut reference
+  Progress bar     — Right side: bloom icons counting successful locks
+  REC badge        — Red circle when recording is active
+  TEST MODE badge  — Shown when TEST_MODE=True
+
+Artificial horizon:
+  Mini circle showing roll/pitch attitude
+  Sky/ground split rotated by roll angle
+  Pitch offset shifts horizon line up/down
+  Gold center cross shows drone reference
+
+--------------------------------------------------------------------------------
+MODULE: utils/recorder.py  —  Recorder class
+--------------------------------------------------------------------------------
+Purpose : Records annotated video sessions to disk.
+
+How it works:
+  - Press V to start/stop recording
+  - Saves MP4 video to recordings/session_YYYYMMDD_HHMMSS.mp4
+  - Saves JSON log to recordings/session_YYYYMMDD_HHMMSS.json
+  - Async queue-based writer — never blocks the main display loop
+  - Stamps REC badge on recorded frames
+  - JSON log contains per-frame: timestamp, track IDs, bboxes,
+    PID velocities, sensor readings (roll/pitch/yaw/lidar)
+
+--------------------------------------------------------------------------------
+MODULE: utils/profiler.py  —  Profiler class
+--------------------------------------------------------------------------------
+Purpose : Measures per-component execution time, displays on HUD.
+
+How it works:
+  - Context manager: with profiler.measure("detection"): ...
+  - Keeps rolling average over last 60 frames per component
+  - Press P to toggle overlay on/off
+  - Color coding: green <10ms, yellow <30ms, red >=30ms
+  - Shows: detection, tracking, pid, hud timing + total
+
+Typical timings on RTX 3050:
+  detection  ~12ms  (YOLOv8s FP16)
+  tracking   ~8ms   (DeepSORT GPU embedder)
+  pid        <1ms
+  hud        ~3ms
+
+--------------------------------------------------------------------------------
+MODULE: utils/remote_lock.py  —  RemoteLockServer class
+--------------------------------------------------------------------------------
+Purpose : UDP server allowing remote devices to control target locking.
+
+Protocol (JSON over UDP port 9000):
+  {"cmd": "lock",   "track_id": 3}       → lock specific track ID
+  {"cmd": "unlock"}                       → release current lock
+  {"cmd": "group",  "group": "Person"}   → change target class group
+  {"cmd": "follow", "enabled": true}     → toggle follow mode
+  {"cmd": "status"}                      → request status
+
+Usage from another device on same network:
+  echo '{"cmd":"lock","track_id":2}' | nc -u <drone_ip> 9000
+
+Server sends ACK response for every command received.
+
+--------------------------------------------------------------------------------
+MODULE: utils/control_panel.py  —  ControlPanel class
+--------------------------------------------------------------------------------
+Purpose : Side panel UI for manual/auto target selection.
+          Draws a 280x480 panel with mode buttons, track list, velocity display.
+
+Modes:
+  AUTO   — automatically locks onto closest track to frame center
+  MANUAL — waits for mouse click to select target
+
+Buttons: AUTO, MANUAL, UNLOCK TARGET
+Shows: current lock status, list of active tracks with sizes, PID velocities,
+       MAVLink connection status, FPS
+
+--------------------------------------------------------------------------------
+MODULE: utils/logger.py  —  setup_logger()
+--------------------------------------------------------------------------------
+Purpose : Configures Python logging to both console and file.
+Log file: logs/drone_system.log
+Levels: DEBUG, INFO, WARNING, ERROR (set in settings.py)
+
+--------------------------------------------------------------------------------
+MODULE: utils/remote_client.py
+--------------------------------------------------------------------------------
+Purpose : Client-side helper to send lock commands to the drone.
+          Run on a separate device (phone, laptop) on the same network.
+
+--------------------------------------------------------------------------------
+MODULE: utils/visualization.py
+--------------------------------------------------------------------------------
+Purpose : Standalone OpenCV drawing utilities for bboxes, tracks, overlays.
+          Used for debugging and testing outside the main HUD.
+
+
+--------------------------------------------------------------------------------
+MODULE: swarm/drone_node.py  —  DroneNode class
+--------------------------------------------------------------------------------
+Purpose : Multi-drone coordination via UDP broadcast.
+          Each drone broadcasts its state; all drones receive all states.
+
+How it works:
+  - UDP broadcast socket on configurable port (default 5000)
+  - Broadcasts JSON state every frame: position, velocity, current target
+  - Receives states from other drones, stores in swarm_states dict
+  - Removes stale states older than 2 seconds
+  - assign_targets() — simple target assignment: each drone takes
+    the first unassigned target not already tracked by another drone
+
+State broadcast format:
+  {"drone_id": 1, "position": {x,y,z}, "velocity": {vx,vy,vz},
+   "target": {track_id, bbox}, "timestamp": float}
+
+Currently disabled by default (SWARM_ENABLED=False in settings.py)
+
+--------------------------------------------------------------------------------
+MODULE: swarm/swarm_protocol.py
+--------------------------------------------------------------------------------
+Purpose : Message serialization/deserialization for swarm communication.
+          Defines message types and encoding for inter-drone UDP packets.
+
+--------------------------------------------------------------------------------
+MODULE: detection/face_detector.py  —  FaceDetector class
+--------------------------------------------------------------------------------
+Purpose : Face recognition for identifying specific known individuals.
+
+How it works:
+  - Loads known face encodings from data/known_faces/encodings.pkl
+  - recognize_faces() — finds all faces in frame, compares to known encodings
+  - Returns list of ((top,right,bottom,left), name) for each face
+  - add_known_face() — adds a new person to the known faces database
+  - Tolerance=0.6 (lower = stricter matching)
+
+Note: Face recognition runs in the detection background thread.
+      Currently not integrated into the lock system (future feature).
+
+--------------------------------------------------------------------------------
+MODULE: train.py  —  2-Phase VisDrone Fine-Tuning
+--------------------------------------------------------------------------------
+Purpose : Fine-tunes YOLOv8s on VisDrone2019-DET dataset.
+
+Dataset: 6,471 train images / 548 val images
+Classes: 10 (pedestrian, people, bicycle, car, van, truck,
+              tricycle, awning-tricycle, bus, motor)
+
+Phase 1 — Head-only warm-up (20 epochs):
+  - Freezes first 10 backbone layers
+  - Trains only the detection head
+  - Higher LR (0.01) safe since backbone is frozen
+  - Prevents destroying COCO pretrained features
+  - copy_paste=0.3 for rare class augmentation
+
+Phase 2 — Full fine-tune (100 epochs):
+  - Unfreezes all layers
+  - Lower LR (0.001) with cosine decay
+  - label_smoothing=0.1 reduces overconfidence
+  - close_mosaic=15 disables mosaic in final 15 epochs
+  - Early stopping at patience=30
+
+After training:
+  - Validates and prints per-class AP50
+  - Exports to ONNX for edge deployment
+  - Auto-patches settings.py to point to best.pt
+
+Run: .\venv\Scripts\python.exe drone_ai_system\train.py
+
+--------------------------------------------------------------------------------
+MODULE: plot_oscillation.py  —  Oscillation Graph Generator
+--------------------------------------------------------------------------------
+Purpose : Simulates PID behavior and generates comparison graphs.
+
+Generates oscillation_graph.png with 6 panels:
+  1. Yaw error over time (step target) — before/current/improved
+  2. Drone vs target position tracking
+  3. PID output velocity commands
+  4. Bbox jitter effect: raw vs smoothed error
+  5. Fast moving target tracking comparison
+  6. Metrics bar chart: RMS error, settling time, max velocity
+
+Run: .\venv\Scripts\python.exe drone_ai_system\plot_oscillation.py
+
+--------------------------------------------------------------------------------
+MODULE: main.py  —  DroneAISystem class + main()
+--------------------------------------------------------------------------------
+Purpose : System entry point. Wires all modules together.
+
+Startup sequence:
+  1. Camera selection menu (scans IDs 0-9)
+  2. Target group selection (Person/Vehicle/Two-Wheeler/Anti-Drone/All)
+  3. LiDAR choice (connected or not)
+  4. MAVLink connection prompt (skipped in TEST_MODE)
+  5. Starts all threads
+  6. Enters main display loop
+
+Keyboard controls:
+  Q — quit
+  F — toggle follow mode on/off
+  R — unlock current target, reset PID
+  V — start/stop session recording
+  P — toggle profiler timing overlay
+  T — takeoff (MAVLink only)
+  L — land (MAVLink only)
+  H — return to launch (MAVLink only)
+  G — switch to GUIDED mode (MAVLink only)
+  Mouse click — lock onto clicked target
+
+
+================================================================================
+SECTION 3 — DATA FLOW DIAGRAM
+================================================================================
+
+CAMERA
+  └─► VideoStream._capture_loop()
+        ├─► _enhance() [unsharp mask + contrast]
+        └─► self._frame [atomic swap, latest only]
+
+DETECTION THREAD (background, non-blocking)
+  ├─► VideoStream.read() → frame
+  ├─► YOLODetector.detect() / NanoDetDetector.detect()
+  │     └─► [(x1,y1,x2,y2,conf,cls), ...]
+  ├─► MultiTargetTracker.update()
+  │     └─► [{'track_id', 'bbox', 'class'}, ...]
+  └─► shared state: _last_detections, _last_tracks
+
+SENSOR THREAD (50Hz)
+  ├─► MAVLink ATTITUDE → roll/pitch/yaw/rates
+  ├─► MAVLink DISTANCE_SENSOR → lidar_dist
+  └─► SensorData (thread-safe snapshot)
+
+MAIN LOOP (every display frame ~30fps)
+  ├─► Read frame + tracks from shared state
+  ├─► TargetLockSystem.filter_detections()
+  ├─► TargetLockSystem.click_lock() / auto_lock()
+  ├─► TargetLockSystem.get_locked_track()
+  ├─► BBoxKalmanFilter.update() → smoothed bbox
+  │     └─► BBoxKalmanFilter.predict() [if YOLO lost target]
+  ├─► FollowEngine.update(locked_track, sensor_data)
+  │     ├─► _smooth() [bbox EMA]
+  │     ├─► error_x, error_y [yaw/vert errors]
+  │     ├─► error_dist [LiDAR validated OR bbox area]
+  │     ├─► dead zone filter
+  │     ├─► DroneTargetFollower.compute_velocities()
+  │     │     ├─► PID_yaw.compute(error_x)
+  │     │     ├─► PID_forward.compute(error_dist)
+  │     │     └─► PID_vertical.compute(error_y)
+  │     ├─► slew rate limiter
+  │     └─► output EMA → (yaw_vel, fwd_vel, vert_vel)
+  ├─► MAVLinkController.send_velocity_command() [if connected]
+  ├─► OptimisticHUD.draw() → annotated frame
+  ├─► Profiler.draw() → timing overlay
+  ├─► Recorder.write() [if recording]
+  └─► cv2.imshow() → fullscreen display
+
+================================================================================
+SECTION 4 — FILE SUMMARY TABLE
+================================================================================
+
+File                              Lines  Purpose
+--------------------------------  -----  ----------------------------------------
+main.py                           359    System entry point, main loop
+train.py                          252    VisDrone 2-phase fine-tuning
+plot_oscillation.py               306    PID oscillation simulation + graphs
+config/settings.py                 74    All tunable parameters
+camera/video_stream.py            184    Zero-latency camera capture
+camera/camera_selector.py          84    Camera scan + quality menu
+detection/yolo_detector.py         39    YOLOv8 FP16 GPU detector
+detection/nanodet_detector.py     153    NanoDet ONNX detector
+detection/target_classes.py        45    VisDrone class definitions
+detection/target_lock.py          137    Target lock + anti-drone mode
+detection/face_detector.py         59    Face recognition
+tracking/deep_sort_tracker.py      63    DeepSORT multi-object tracker
+tracking/kalman_bbox.py            94    Bbox Kalman smoother
+tracking/optical_tracker.py       190    LK optical flow + threat assessor
+tracking/follow_engine.py         171    Anti-oscillation follow engine
+tracking/pid_controller.py        115    3-axis PID with filters
+control/mavlink_controller.py     283    MAVLink telemetry + commands
+sensors/sensor_hub.py             189    Gyro + LiDAR unified reader
+utils/hud.py                      459    Full HUD compositor
+utils/recorder.py                 104    Session video + JSON recorder
+utils/profiler.py                  78    Per-component timing overlay
+utils/control_panel.py            145    Side panel UI
+utils/remote_lock.py               63    UDP remote lock server
+utils/remote_client.py             60    UDP remote lock client
+utils/logger.py                    40    Logging setup
+utils/visualization.py            152    Drawing utilities
+swarm/drone_node.py               130    Multi-drone UDP coordination
+swarm/swarm_protocol.py            79    Swarm message protocol
+tests/test_camera.py               46    Camera unit tests
+--------------------------------  -----  ----------------------------------------
+TOTAL                            ~4,200  35 Python files
+
+================================================================================
+SECTION 5 — HARDWARE REQUIREMENTS
+================================================================================
+
+Minimum (vision-only, no drone):
+  - Any USB webcam (720p or higher)
+  - Windows 10/11 PC
+  - Python 3.10+
+
+Recommended (full system):
+  - NVIDIA GPU with CUDA 12.x (RTX 3050 or better)
+  - 8GB RAM
+  - USB 3.0 camera (1280x720 @ 30fps)
+
+For live drone flight:
+  - ArduCopter-based quadcopter
+  - Pixhawk / Cube flight controller
+  - Mission Planner installed (for MAVLink relay)
+  - TFmini-S or TF-Luna LiDAR (optional, for accurate distance)
+  - Serial or UDP connection to flight controller
+
+================================================================================
+SECTION 6 — HOW TO RUN
+================================================================================
+
+1. Install dependencies:
+   .\venv\Scripts\pip.exe install -r drone_ai_system\requirements.txt
+
+2. Run the system:
+   .\venv\Scripts\python.exe drone_ai_system\main.py
+
+3. At startup prompts:
+   - Select camera (1 = Camera ID 0)
+   - Select target group (1 = Person)
+   - Select LiDAR (1 = connected, 2 = no LiDAR)
+   - Connect MAVLink? (y/n) — enter n for TEST_MODE
+
+4. Train on VisDrone (optional):
+   .\venv\Scripts\python.exe drone_ai_system\train.py
+
+5. Generate oscillation graph:
+   .\venv\Scripts\python.exe drone_ai_system\plot_oscillation.py
+
+================================================================================
+END OF REPORT
+================================================================================

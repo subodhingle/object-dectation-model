@@ -7,7 +7,7 @@ Oscillation sources addressed:
   3. Velocity ramping  — max slew rate limits how fast output can change
   4. Output smoothing  — final EMA on velocity output before sending
   5. Loss hysteresis   — brief grace period before declaring target lost
-                         prevents rapid lock/unlock flicker
+  6. LiDAR forward     — uses validated LiDAR distance when sensor is on-target
 """
 import cv2
 import numpy as np
@@ -16,23 +16,26 @@ from typing import Optional, Tuple, Dict
 from tracking.pid_controller import DroneTargetFollower
 
 # ── Dead zones (fraction of frame) ───────────────────────────────────────────
-DEADZONE_YAW  = 0.10   # ±10% horizontal — no yaw command
-DEADZONE_VERT = 0.10   # ±10% vertical   — no throttle command
-DEADZONE_DIST = 0.03   # ±3% area error  — no forward command
+DEADZONE_YAW  = 0.10
+DEADZONE_VERT = 0.10
+DEADZONE_DIST = 0.03
 
 # ── Bbox EMA smoothing ────────────────────────────────────────────────────────
-BBOX_ALPHA = 0.4       # 0=frozen, 1=raw — lower = smoother but more lag
+BBOX_ALPHA = 0.4
 
 # ── Velocity slew rate (max change per second) ────────────────────────────────
-MAX_SLEW_YAW  = 1.2    # units/s
-MAX_SLEW_FWD  = 0.8    # units/s — forward is slowest to prevent overshoot
-MAX_SLEW_VERT = 1.0    # units/s
+MAX_SLEW_YAW  = 1.2
+MAX_SLEW_FWD  = 0.8
+MAX_SLEW_VERT = 1.0
 
 # ── Output EMA ────────────────────────────────────────────────────────────────
-OUT_ALPHA = 0.45       # final smoothing on velocity output
+OUT_ALPHA = 0.45
 
 # ── Loss hysteresis ───────────────────────────────────────────────────────────
-LOSS_GRACE = 0.4       # seconds before declaring target lost
+LOSS_GRACE = 0.4
+
+# ── LiDAR follow distance (metres) ───────────────────────────────────────────
+LIDAR_TARGET_DIST = 2.0   # desired distance from target in metres
 
 
 class FollowEngine:
@@ -44,6 +47,8 @@ class FollowEngine:
         self.enabled    = True
         self.velocities = (0.0, 0.0, 0.0)
         self.status     = "IDLE"
+        self.lidar_enabled  = False   # set True at startup if LiDAR connected
+        self._lidar_active  = False   # True when LiDAR is actually on-target this frame
 
         # ── Bbox EMA state ────────────────────────────────────────────────────
         self._smooth_bbox: Optional[Tuple[float,float,float,float]] = None
@@ -101,7 +106,8 @@ class FollowEngine:
 
     # ── Main update ───────────────────────────────────────────────────────────
     def update(self, target: Optional[Dict],
-               frame_w: int, frame_h: int) -> Tuple[float, float, float]:
+               frame_w: int, frame_h: int,
+               sensor_data: Optional[Dict] = None) -> Tuple[float, float, float]:
 
         now = time.time()
         dt  = max(now - self._prev_t, 0.001)
@@ -109,7 +115,6 @@ class FollowEngine:
 
         # ── No target ─────────────────────────────────────────────────────────
         if not self.enabled or target is None:
-            # Grace period — ramp to zero instead of instant cut
             if now - self._last_seen > LOSS_GRACE:
                 self._out_yaw  = self._slew(0.0, self._out_yaw,  MAX_SLEW_YAW,  dt)
                 self._out_fwd  = self._slew(0.0, self._out_fwd,  MAX_SLEW_FWD,  dt)
@@ -129,10 +134,30 @@ class FollowEngine:
         # ── Error calculation ─────────────────────────────────────────────────
         tcx = (sx1 + sx2) / 2
         tcy = (sy1 + sy2) / 2
-        err_x    = (tcx - frame_w / 2) / (frame_w / 2)
-        err_y    = (tcy - frame_h / 2) / (frame_h / 2)
-        t_area   = (sx2 - sx1) * (sy2 - sy1)
-        err_dist = 0.15 - (t_area / (frame_w * frame_h))
+        err_x = (tcx - frame_w / 2) / (frame_w / 2)
+        err_y = (tcy - frame_h / 2) / (frame_h / 2)
+
+        # ── Forward error: LiDAR (validated) or bbox area (fallback) ──────────
+        self._lidar_active = False
+        if self.lidar_enabled and sensor_data:
+            lidar_dist = sensor_data.get("lidar_dist", -1.0)
+            lidar_ok   = sensor_data.get("lidar_ok",   False)
+            # On-target check: LiDAR beam (frame center) must be inside target bbox
+            frame_cx, frame_cy = frame_w / 2, frame_h / 2
+            on_target = (sx1 <= frame_cx <= sx2 and sy1 <= frame_cy <= sy2)
+            if lidar_ok and lidar_dist > 0 and on_target:
+                # LiDAR validated — use real distance, ±2cm accuracy
+                err_dist = (lidar_dist - LIDAR_TARGET_DIST) / LIDAR_TARGET_DIST
+                err_dist = max(-1.0, min(1.0, err_dist))
+                self._lidar_active = True
+            else:
+                # LiDAR not on target — fall back to bbox area
+                t_area   = (sx2 - sx1) * (sy2 - sy1)
+                err_dist = 0.15 - (t_area / (frame_w * frame_h))
+        else:
+            # No LiDAR — bbox area proxy
+            t_area   = (sx2 - sx1) * (sy2 - sy1)
+            err_dist = 0.15 - (t_area / (frame_w * frame_h))
 
         # ── Per-axis dead zones ───────────────────────────────────────────────
         if abs(err_x)    < DEADZONE_YAW:  err_x    = 0.0
@@ -140,9 +165,14 @@ class FollowEngine:
         if abs(err_dist) < DEADZONE_DIST: err_dist = 0.0
 
         centered = (err_x == 0.0 and err_y == 0.0 and err_dist == 0.0)
-        self.status = "CENTERED" if centered else "FOLLOWING"
+        if centered:
+            self.status = "CENTERED"
+        elif self._lidar_active:
+            self.status = "FOLLOWING (LiDAR)"
+        else:
+            self.status = "FOLLOWING"
 
-        # ── PID compute (on smoothed, dead-zoned errors) ──────────────────────
+        # ── PID compute ───────────────────────────────────────────────────────
         raw_yaw, raw_fwd, raw_vert = self.follower.compute_velocities(
             smooth_bbox, frame_w, frame_h
         )

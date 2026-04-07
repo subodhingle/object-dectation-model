@@ -202,8 +202,8 @@ class OptimisticHUD:
 
     # ── Sensor panel (gyro + lidar) ───────────────────────────────────────────
     def _draw_sensors(self, frame: np.ndarray, sd: Dict, x: int, y: int):
-        """Right-side panel: gyro attitude + lidar distance."""
-        panel_w, panel_h = 200, 210
+        """Right-side panel: gyro attitude + lidar distance + horizon."""
+        panel_w, panel_h = 310, 215   # wider to fit horizon on the right
         draw_rounded_rect(frame, (x - 4, y - 4),
                           (x + panel_w, y + panel_h), BG, radius=8, alpha=0.75)
 
@@ -218,11 +218,11 @@ class OptimisticHUD:
         lidar_ok = sd.get("lidar_ok", False)
         gyro_ok  = sd.get("gyro_ok",  False)
 
-        # Header
+        # ── Header ────────────────────────────────────────────────────────────
         cv2.putText(frame, "SENSORS", (x, y + 14),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.5, CYAN, 1)
 
-        # Gyro rows
+        # ── Text column (left side of panel) ──────────────────────────────────
         gyro_col = GREEN if gyro_ok else (80, 80, 80)
         rows = [
             (f"ROLL   {roll:+6.1f} deg",  gyro_col),
@@ -247,8 +247,10 @@ class OptimisticHUD:
         cv2.putText(frame, lidar_txt, (x, y + 34 + len(rows) * 20),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.42, lidar_col, 1)
 
-        # Artificial horizon (mini)
-        self._draw_horizon(frame, x + 90, y + 155, 40, roll, pitch)
+        # ── Artificial horizon (right side of panel, clear of text) ───────────
+        horizon_cx = x + 255   # right of text column (text ends ~x+190)
+        horizon_cy = y + 110   # vertically centered in panel
+        self._draw_horizon(frame, horizon_cx, horizon_cy, 42, roll, pitch)
 
     def _draw_horizon(self, frame: np.ndarray, cx: int, cy: int,
                       r: int, roll: float, pitch: float):
@@ -394,7 +396,7 @@ class OptimisticHUD:
 
         # ── Gyro + LiDAR sensor panel (right side, below progress bar) ────────
         if sensor_data:
-            self._draw_sensors(frame, sensor_data, w - 215, 60)
+            self._draw_sensors(frame, sensor_data, w - 325, 60)
 
         # ── Crosshair ─────────────────────────────────────────────────────────
         cx, cy = w // 2, h // 2
@@ -485,8 +487,8 @@ class OptimisticHUD:
         vel_bar("VERT", vert, 330, GOLD)
 
         # Keys hint
-        cv2.putText(frame, "CLICK=lock  R=unlock  F=follow  Q=quit",
-                    (w // 2 - 180, h - 10),
+        cv2.putText(frame, "CLICK=lock  R=unlock  F=follow  V=record  P=profile  Q=quit",
+                    (w // 2 - 230, h - 10),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.42, DIM, 1)
 
         # ── "Did you mean?" suggestion ────────────────────────────────────────

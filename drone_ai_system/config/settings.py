@@ -8,14 +8,20 @@ CAMERA_WIDTH  = 1280
 CAMERA_HEIGHT = 720
 CAMERA_FPS    = 30
 
+# Detection Backend — "yolo" or "nanodet"
+DETECTOR_BACKEND = "nanodet"   # switch to "yolo" to revert
+
 # YOLO Detection Settings
 # After training completes, swap to the trained VisDrone model:
-# YOLO_MODEL = r"runs\train\visdrone_yolov8s\weights\best.pt"
-YOLO_MODEL = "yolov8s.pt"   # pretrained — replace with best.pt after training
-CONFIDENCE_THRESHOLD = 0.35  # lower threshold works better for small objects
+# YOLO_MODEL = r"runs\train\visdrone_phase2_fulltune\weights\best.pt"
+YOLO_MODEL = "yolov8s.pt"
+CONFIDENCE_THRESHOLD = 0.35
 IOU_THRESHOLD = 0.45
-DEVICE   = "cuda"  # RTX 3050 — CUDA 12.8
-USE_FP16 = True   # FP16 inference — ~2x faster, half VRAM on RTX
+DEVICE   = "cuda"
+USE_FP16 = True
+
+# NanoDet Settings
+NANODET_MODEL = "nanodet-plus-m_416.onnx"  # downloaded at project root
 
 # Target Classes
 DRONE_CLASS_ID = 0  # Adjust based on your trained model
@@ -39,9 +45,11 @@ PID_KD_FORWARD  = 0.18
 PID_KP_VERTICAL = 0.28
 PID_KD_VERTICAL = 0.20
 
-# Target following settings
-TARGET_CENTER_TOLERANCE = 50  # pixels
-TARGET_DISTANCE_TOLERANCE = 100  # pixels
+# LiDAR Settings
+# Set LIDAR_ENABLED = True if a LiDAR sensor is connected (via MAVLink or serial)
+# When enabled, forward distance control uses validated LiDAR instead of bbox area
+LIDAR_ENABLED      = False   # True = use LiDAR for forward PID when on-target
+LIDAR_TARGET_DIST  = 2.0     # desired follow distance in metres
 
 # MAVLink / Mission Planner Settings
 #

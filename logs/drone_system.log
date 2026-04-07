@@ -4735,3 +4735,65 @@
 2026-03-23 19:34:14 - DroneAI - INFO - System started
 2026-03-23 19:34:14 - DroneAI - INFO - Main loop started — press Q to quit
 2026-03-23 19:34:34 - DroneAI - INFO - System stopped
+2026-03-25 20:21:40 - DroneAI - INFO - Initializing Drone AI System
+2026-03-25 20:21:40 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-25 20:21:58 - DroneAI - INFO - System started
+2026-03-25 20:21:58 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-25 20:22:06 - DroneAI - INFO - System stopped
+2026-03-25 20:23:13 - DroneAI - INFO - Initializing Drone AI System
+2026-03-25 20:23:13 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-25 20:23:32 - DroneAI - INFO - System started
+2026-03-25 20:23:32 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-25 20:24:29 - DroneAI - INFO - System stopped
+2026-03-25 20:25:35 - DroneAI - INFO - Initializing Drone AI System
+2026-03-25 20:25:35 - DroneAI - INFO - Camera source: 2  1280x720
+2026-03-25 20:25:56 - DroneAI - INFO - System started
+2026-03-25 20:25:56 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-25 20:26:19 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:20 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:20 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:20 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:20 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:21 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:22 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:22 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:22 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:22 - DroneAI - INFO - Target unlocked
+2026-03-25 20:26:31 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-25 20:27:29 - DroneAI - INFO - Target unlocked
+2026-03-25 20:27:29 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-25 20:27:31 - DroneAI - INFO - Target unlocked
+2026-03-25 20:27:31 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-25 20:28:56 - DroneAI - INFO - System stopped
+2026-03-29 12:25:49 - DroneAI - INFO - Initializing Drone AI System
+2026-03-29 12:25:49 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-29 12:25:54 - DroneAI - INFO - Detector: nanodet
+2026-03-29 12:26:05 - DroneAI - INFO - System started
+2026-03-29 12:26:05 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-29 12:26:55 - DroneAI - INFO - System stopped
+2026-03-29 12:30:29 - DroneAI - INFO - Initializing Drone AI System
+2026-03-29 12:30:29 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-29 12:30:36 - DroneAI - INFO - Detector: nanodet
+2026-03-29 12:30:50 - DroneAI - INFO - System started
+2026-03-29 12:30:50 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-29 12:32:58 - DroneAI - INFO - System stopped
+2026-03-29 12:48:07 - DroneAI - INFO - Initializing Drone AI System
+2026-03-29 12:48:07 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-29 12:48:13 - DroneAI - INFO - Detector: nanodet
+2026-03-29 12:48:24 - DroneAI - INFO - System started
+2026-03-29 12:48:24 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-29 12:50:52 - DroneAI - INFO - System stopped
+2026-03-29 12:51:41 - DroneAI - INFO - Initializing Drone AI System
+2026-03-29 12:51:41 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-29 12:51:47 - DroneAI - INFO - Detector: nanodet
+2026-03-29 12:51:57 - DroneAI - INFO - System started
+2026-03-29 12:51:57 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-29 12:52:07 - DroneAI - INFO - System stopped
