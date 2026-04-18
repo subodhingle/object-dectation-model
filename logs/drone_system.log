@@ -4797,3 +4797,1203 @@
 2026-03-29 12:51:57 - DroneAI - INFO - System started
 2026-03-29 12:51:57 - DroneAI - INFO - Main loop started — press Q to quit
 2026-03-29 12:52:07 - DroneAI - INFO - System stopped
+2026-03-30 13:40:43 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 13:40:43 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 13:40:51 - DroneAI - INFO - Detector: nanodet
+2026-03-30 13:41:00 - DroneAI - INFO - System started
+2026-03-30 13:41:00 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 13:41:23 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:23 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:23 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:23 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:25 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:25 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:39 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:39 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:39 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:39 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:39 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:39 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:39 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:39 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:40 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:41 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:41 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:41 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:42 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:44 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:44 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:45 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:45 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:45 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:45 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:45 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:46 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:46 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:46 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:46 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:46 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:47 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:47 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:47 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:47 - DroneAI - INFO - Target unlocked
+2026-03-30 13:41:47 - DroneAI - INFO - Target unlocked
+2026-03-30 13:42:08 - DroneAI - INFO - System stopped
+2026-03-30 13:54:30 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 13:54:30 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 13:54:30 - DroneAI - INFO - Detector: yolo
+2026-03-30 13:54:47 - DroneAI - INFO - System started
+2026-03-30 13:54:47 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 13:55:11 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:14 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:14 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:15 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:15 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:15 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:15 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:15 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:15 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:15 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:15 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:15 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:15 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:15 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:15 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:15 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:15 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:16 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:16 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:16 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:16 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:16 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:16 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 13:55:16 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:16 - DroneAI - INFO - Auto-locked target ID: 14
+2026-03-30 13:55:17 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:17 - DroneAI - INFO - Auto-locked target ID: 14
+2026-03-30 13:55:17 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:17 - DroneAI - INFO - Auto-locked target ID: 14
+2026-03-30 13:55:17 - DroneAI - INFO - Target unlocked
+2026-03-30 13:55:17 - DroneAI - INFO - Auto-locked target ID: 14
+2026-03-30 13:55:32 - DroneAI - INFO - Auto-locked target ID: 19
+2026-03-30 13:55:47 - DroneAI - INFO - Auto-locked target ID: 30
+2026-03-30 13:56:00 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:00 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:01 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:01 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:01 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:01 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:01 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:01 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:01 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:01 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:01 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:01 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:01 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:01 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:02 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:02 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:02 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:02 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:16 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:16 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:16 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:16 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:17 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:17 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:17 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:17 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:17 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:17 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:23 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:23 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:23 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:23 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:23 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:23 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:23 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:23 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:24 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:24 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:24 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:24 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:25 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:25 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:25 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:25 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:25 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:25 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:25 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:25 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:25 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:25 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:27 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:27 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:27 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:27 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:27 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:27 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:27 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:27 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:28 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:28 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:28 - DroneAI - INFO - Target unlocked
+2026-03-30 13:56:28 - DroneAI - INFO - Auto-locked target ID: 34
+2026-03-30 13:56:38 - DroneAI - INFO - Auto-locked target ID: 46
+2026-03-30 13:56:48 - DroneAI - INFO - Auto-locked target ID: 81
+2026-03-30 13:56:54 - DroneAI - INFO - Auto-locked target ID: 88
+2026-03-30 13:56:59 - DroneAI - INFO - Auto-locked target ID: 97
+2026-03-30 13:57:01 - DroneAI - INFO - Target unlocked
+2026-03-30 13:57:01 - DroneAI - INFO - Auto-locked target ID: 89
+2026-03-30 13:57:02 - DroneAI - INFO - Target unlocked
+2026-03-30 13:57:02 - DroneAI - INFO - Auto-locked target ID: 89
+2026-03-30 13:57:02 - DroneAI - INFO - Target unlocked
+2026-03-30 13:57:02 - DroneAI - INFO - Auto-locked target ID: 89
+2026-03-30 13:57:36 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 13:58:15 - DroneAI - INFO - Auto-locked target ID: 216
+2026-03-30 13:59:09 - DroneAI - INFO - Auto-locked target ID: 298
+2026-03-30 14:00:51 - DroneAI - INFO - Auto-locked target ID: 336
+2026-03-30 14:01:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:01 - DroneAI - INFO - Auto-locked target ID: 343
+2026-03-30 14:01:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:01 - DroneAI - INFO - Auto-locked target ID: 343
+2026-03-30 14:01:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:01 - DroneAI - INFO - Auto-locked target ID: 343
+2026-03-30 14:01:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:01 - DroneAI - INFO - Auto-locked target ID: 343
+2026-03-30 14:01:06 - DroneAI - INFO - Auto-locked target ID: 351
+2026-03-30 14:01:16 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:17 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:17 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:17 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:25 - DroneAI - INFO - Auto-locked target ID: 443
+2026-03-30 14:01:30 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:30 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:31 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:31 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:31 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:31 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:32 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:32 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:32 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:32 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:32 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:32 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:32 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:32 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:32 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:32 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:33 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:33 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:33 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:33 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:33 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:33 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:33 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:33 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:33 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:33 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:34 - DroneAI - INFO - Target unlocked
+2026-03-30 14:01:34 - DroneAI - INFO - Auto-locked target ID: 499
+2026-03-30 14:01:36 - DroneAI - INFO - Auto-locked target ID: 443
+2026-03-30 14:01:39 - DroneAI - INFO - System stopped
+2026-03-30 14:02:45 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 14:02:45 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 14:02:45 - DroneAI - INFO - Detector: yolo
+2026-03-30 14:03:41 - DroneAI - INFO - System started
+2026-03-30 14:03:41 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 14:03:53 - DroneAI - INFO - Target unlocked
+2026-03-30 14:03:56 - DroneAI - INFO - Auto-locked target ID: 5
+2026-03-30 14:04:29 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:29 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:29 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:29 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:29 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:29 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:35 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:35 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:35 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:35 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:36 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:36 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:36 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:36 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:36 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:36 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:36 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:36 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:36 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:36 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:37 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:37 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:37 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:37 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:37 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:37 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:37 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:37 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:37 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:37 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:37 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:37 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:38 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:38 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:38 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:38 - DroneAI - INFO - Auto-locked target ID: 41
+2026-03-30 14:04:38 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:39 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:39 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:39 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:39 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:39 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:39 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:39 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:39 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:41 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:41 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:41 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:41 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:42 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:42 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:42 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:42 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:42 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:42 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:42 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:42 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:42 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:42 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:43 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:43 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:43 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:43 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:43 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:43 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:04:43 - DroneAI - INFO - Target unlocked
+2026-03-30 14:04:43 - DroneAI - INFO - Auto-locked target ID: 12
+2026-03-30 14:05:13 - DroneAI - INFO - System stopped
+2026-03-30 14:07:25 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 14:07:25 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 14:07:25 - DroneAI - INFO - Detector: yolo
+2026-03-30 14:07:36 - DroneAI - INFO - System started
+2026-03-30 14:07:36 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 14:07:43 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:54 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:07:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:07:55 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:00 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:00 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:00 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:00 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:01 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:01 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:02 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:02 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:03 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:03 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:03 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:03 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:03 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:03 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:03 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:03 - DroneAI - INFO - Auto-locked target ID: 2
+2026-03-30 14:08:23 - DroneAI - INFO - Auto-locked target ID: 47
+2026-03-30 14:08:24 - DroneAI - INFO - Auto-locked target ID: 61
+2026-03-30 14:08:29 - DroneAI - INFO - Auto-locked target ID: 69
+2026-03-30 14:08:35 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:35 - DroneAI - INFO - Auto-locked target ID: 78
+2026-03-30 14:08:42 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:42 - DroneAI - INFO - Auto-locked target ID: 78
+2026-03-30 14:08:43 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:43 - DroneAI - INFO - Auto-locked target ID: 110
+2026-03-30 14:08:45 - DroneAI - INFO - Auto-locked target ID: 129
+2026-03-30 14:08:46 - DroneAI - INFO - Auto-locked target ID: 138
+2026-03-30 14:08:53 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:53 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:54 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:54 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:54 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:54 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:54 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:54 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:54 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:08:55 - DroneAI - INFO - Auto-locked target ID: 140
+2026-03-30 14:08:56 - DroneAI - INFO - Auto-locked target ID: 163
+2026-03-30 14:09:06 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:07 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:07 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:07 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:07 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:07 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:07 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:07 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:07 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:07 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:07 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:07 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:07 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:08 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:08 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:09 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:09 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:09 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:09 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:09 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:09 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:10 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:10 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:10 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:10 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:10 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:10 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:10 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:10 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:10 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:10 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:10 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:10 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:10 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:10 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:10 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:11 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:11 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:11 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:11 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:11 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:11 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:11 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:11 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:11 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:12 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:12 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:12 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:12 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:12 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:12 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:12 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:12 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:12 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:12 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:13 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:13 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:13 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:13 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:14 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:15 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:15 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:15 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:15 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:15 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:15 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:15 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:15 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:16 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:16 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:16 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:16 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:16 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:16 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:09:16 - DroneAI - INFO - Target unlocked
+2026-03-30 14:09:16 - DroneAI - INFO - Auto-locked target ID: 143
+2026-03-30 14:10:05 - DroneAI - INFO - Target unlocked
+2026-03-30 14:10:05 - DroneAI - INFO - Auto-locked target ID: 266
+2026-03-30 14:10:06 - DroneAI - INFO - Target unlocked
+2026-03-30 14:10:06 - DroneAI - INFO - Auto-locked target ID: 185
+2026-03-30 14:10:06 - DroneAI - INFO - Target unlocked
+2026-03-30 14:10:06 - DroneAI - INFO - Auto-locked target ID: 185
+2026-03-30 14:10:09 - DroneAI - INFO - Auto-locked target ID: 304
+2026-03-30 14:10:23 - DroneAI - INFO - Auto-locked target ID: 343
+2026-03-30 14:10:30 - DroneAI - INFO - Auto-locked target ID: 348
+2026-03-30 14:10:36 - DroneAI - INFO - Auto-locked target ID: 372
+2026-03-30 14:10:40 - DroneAI - INFO - Auto-locked target ID: 361
+2026-03-30 14:10:44 - DroneAI - INFO - Auto-locked target ID: 391
+2026-03-30 14:11:01 - DroneAI - INFO - Auto-locked target ID: 408
+2026-03-30 14:11:40 - DroneAI - INFO - Auto-locked target ID: 451
+2026-03-30 14:11:47 - DroneAI - INFO - Auto-locked target ID: 466
+2026-03-30 14:12:05 - DroneAI - INFO - Auto-locked target ID: 475
+2026-03-30 14:12:20 - DroneAI - INFO - Auto-locked target ID: 579
+2026-03-30 14:12:49 - DroneAI - INFO - Auto-locked target ID: 698
+2026-03-30 14:13:07 - DroneAI - INFO - Auto-locked target ID: 722
+2026-03-30 14:13:07 - DroneAI - INFO - Auto-locked target ID: 750
+2026-03-30 14:13:23 - DroneAI - INFO - Auto-locked target ID: 784
+2026-03-30 14:13:30 - DroneAI - INFO - Auto-locked target ID: 804
+2026-03-30 14:13:35 - DroneAI - INFO - Auto-locked target ID: 805
+2026-03-30 14:13:53 - DroneAI - INFO - Auto-locked target ID: 847
+2026-03-30 14:13:59 - DroneAI - INFO - Auto-locked target ID: 851
+2026-03-30 14:14:12 - DroneAI - INFO - System stopped
+2026-03-30 14:26:12 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 14:26:12 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 14:26:12 - DroneAI - INFO - Detector: yolo
+2026-03-30 14:26:23 - DroneAI - INFO - System started
+2026-03-30 14:26:23 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 14:26:36 - DroneAI - INFO - Auto-locked target ID: 5
+2026-03-30 14:26:52 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:52 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:53 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:53 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:53 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:53 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:53 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:53 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:53 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:53 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:53 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:53 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:54 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:54 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:54 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:54 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:54 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:54 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:54 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:55 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:55 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:55 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:55 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:26:55 - DroneAI - INFO - Target unlocked
+2026-03-30 14:26:55 - DroneAI - INFO - Auto-locked target ID: 31
+2026-03-30 14:27:10 - DroneAI - INFO - System stopped
+2026-03-30 14:27:57 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 14:27:57 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 14:27:57 - DroneAI - INFO - Detector: yolo
+2026-03-30 14:28:06 - DroneAI - INFO - System started
+2026-03-30 14:28:06 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 14:28:12 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:12 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:12 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:13 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:14 - DroneAI - INFO - Target unlocked
+2026-03-30 14:28:17 - DroneAI - INFO - Auto-locked target ID: 7
+2026-03-30 14:28:22 - DroneAI - INFO - System stopped
+2026-03-30 15:35:47 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 15:35:47 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 15:35:47 - DroneAI - INFO - Detector: yolo
+2026-03-30 15:35:58 - DroneAI - INFO - System started
+2026-03-30 15:35:58 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 15:36:06 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:36:13 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:36:16 - DroneAI - INFO - Target unlocked
+2026-03-30 15:36:16 - DroneAI - INFO - Target unlocked
+2026-03-30 15:36:16 - DroneAI - INFO - Target unlocked
+2026-03-30 15:36:17 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:36:22 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:36:27 - DroneAI - INFO - Target unlocked
+2026-03-30 15:36:27 - DroneAI - INFO - Target unlocked
+2026-03-30 15:36:28 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:36:28 - DroneAI - INFO - System stopped
+2026-03-30 15:52:39 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 15:52:39 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 15:52:39 - DroneAI - INFO - Detector: yolo
+2026-03-30 15:52:52 - DroneAI - INFO - System started
+2026-03-30 15:52:52 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 15:53:07 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:53:11 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:53:16 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:53:20 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:53:26 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:53:31 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:53:35 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:53:38 - DroneAI - ERROR - Detection error: No module named 'lap'
+2026-03-30 15:53:39 - DroneAI - INFO - System stopped
+2026-03-30 15:55:53 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 15:55:53 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 15:55:53 - DroneAI - INFO - Detector: yolo
+2026-03-30 15:56:21 - DroneAI - INFO - System started
+2026-03-30 15:56:21 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 15:56:23 - DroneAI - INFO - Auto-locked target ID: 5
+2026-03-30 15:56:24 - DroneAI - INFO - Auto-locked target ID: 8
+2026-03-30 15:56:25 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 15:56:36 - DroneAI - INFO - Auto-locked target ID: 131
+2026-03-30 15:56:38 - DroneAI - INFO - Auto-locked target ID: 152
+2026-03-30 15:56:38 - DroneAI - INFO - Auto-locked target ID: 179
+2026-03-30 15:56:39 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 15:56:42 - DroneAI - INFO - Auto-locked target ID: 215
+2026-03-30 15:56:42 - DroneAI - INFO - Auto-locked target ID: 208
+2026-03-30 15:56:54 - DroneAI - INFO - Auto-locked target ID: 347
+2026-03-30 15:56:54 - DroneAI - INFO - Auto-locked target ID: 339
+2026-03-30 15:57:09 - DroneAI - INFO - Auto-locked target ID: 443
+2026-03-30 15:57:11 - DroneAI - INFO - Auto-locked target ID: 452
+2026-03-30 15:57:16 - DroneAI - INFO - Auto-locked target ID: 459
+2026-03-30 15:57:17 - DroneAI - INFO - Auto-locked target ID: 475
+2026-03-30 15:57:23 - DroneAI - INFO - Auto-locked target ID: 531
+2026-03-30 15:57:25 - DroneAI - INFO - Auto-locked target ID: 475
+2026-03-30 15:57:32 - DroneAI - INFO - Auto-locked target ID: 550
+2026-03-30 15:57:34 - DroneAI - INFO - Auto-locked target ID: 562
+2026-03-30 15:57:52 - DroneAI - INFO - Target unlocked
+2026-03-30 15:57:52 - DroneAI - INFO - Auto-locked target ID: 562
+2026-03-30 15:57:53 - DroneAI - INFO - Target unlocked
+2026-03-30 15:57:53 - DroneAI - INFO - Auto-locked target ID: 562
+2026-03-30 15:57:53 - DroneAI - INFO - Target unlocked
+2026-03-30 15:57:53 - DroneAI - INFO - Auto-locked target ID: 562
+2026-03-30 15:57:56 - DroneAI - INFO - Target unlocked
+2026-03-30 15:57:56 - DroneAI - INFO - Auto-locked target ID: 562
+2026-03-30 15:57:56 - DroneAI - INFO - Target unlocked
+2026-03-30 15:57:56 - DroneAI - INFO - Auto-locked target ID: 562
+2026-03-30 15:58:11 - DroneAI - INFO - Auto-locked target ID: 744
+2026-03-30 15:58:11 - DroneAI - INFO - Auto-locked target ID: 734
+2026-03-30 15:58:12 - DroneAI - INFO - Auto-locked target ID: 720
+2026-03-30 15:58:22 - DroneAI - INFO - Auto-locked target ID: 782
+2026-03-30 15:58:23 - DroneAI - INFO - Auto-locked target ID: 770
+2026-03-30 15:58:31 - DroneAI - INFO - Auto-locked target ID: 848
+2026-03-30 15:58:35 - DroneAI - INFO - Auto-locked target ID: 909
+2026-03-30 15:58:37 - DroneAI - INFO - Auto-locked target ID: 905
+2026-03-30 15:58:38 - DroneAI - INFO - Auto-locked target ID: 914
+2026-03-30 15:58:39 - DroneAI - INFO - System stopped
+2026-03-30 16:08:43 - DroneAI - INFO - Initializing Drone AI System
+2026-03-30 16:08:43 - DroneAI - INFO - Camera source: 0  1280x720
+2026-03-30 16:08:43 - DroneAI - INFO - Detector: yolo
+2026-03-30 16:08:58 - DroneAI - INFO - System started
+2026-03-30 16:08:58 - DroneAI - INFO - Main loop started — press Q to quit
+2026-03-30 16:09:07 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:21 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:21 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:22 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:22 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:22 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:22 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:22 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:22 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:22 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:22 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:22 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:22 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:22 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:22 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:23 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:23 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:23 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:23 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:23 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:23 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:23 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:23 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:23 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:23 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:23 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:23 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:24 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:24 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:09:37 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:37 - DroneAI - INFO - Auto-locked target ID: 10
+2026-03-30 16:09:37 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:37 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 16:09:37 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:37 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 16:09:38 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:38 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 16:09:38 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:38 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 16:09:38 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:38 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 16:09:38 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:38 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 16:09:38 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:38 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 16:09:38 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:38 - DroneAI - INFO - Auto-locked target ID: 16
+2026-03-30 16:09:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:09:48 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:10:06 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:06 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:10:08 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:08 - DroneAI - INFO - Auto-locked target ID: 1
+2026-03-30 16:10:10 - DroneAI - INFO - Auto-locked target ID: 13
+2026-03-30 16:10:10 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:10 - DroneAI - INFO - Auto-locked target ID: 3
+2026-03-30 16:10:10 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:10 - DroneAI - INFO - Auto-locked target ID: 3
+2026-03-30 16:10:11 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:11 - DroneAI - INFO - Auto-locked target ID: 3
+2026-03-30 16:10:11 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:11 - DroneAI - INFO - Auto-locked target ID: 3
+2026-03-30 16:10:11 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:11 - DroneAI - INFO - Auto-locked target ID: 3
+2026-03-30 16:10:11 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:11 - DroneAI - INFO - Auto-locked target ID: 3
+2026-03-30 16:10:11 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:11 - DroneAI - INFO - Auto-locked target ID: 3
+2026-03-30 16:10:11 - DroneAI - INFO - Target unlocked
+2026-03-30 16:10:11 - DroneAI - INFO - Auto-locked target ID: 3
+2026-03-30 16:10:24 - DroneAI - INFO - Auto-locked target ID: 4
+2026-03-30 16:10:39 - DroneAI - INFO - System stopped
+2026-03-30 16:16:32 - DroneAI - INFO - System started
+2026-03-30 16:16:32 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-03-30 16:19:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:46 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:46 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:47 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:47 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:47 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:47 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:19:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:21:06 - DroneAI - INFO - System stopped
+2026-03-30 16:22:05 - DroneAI - INFO - System started
+2026-03-30 16:22:05 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-03-30 16:24:01 - DroneAI - INFO - System stopped
+2026-03-30 16:34:05 - DroneAI - INFO - System started
+2026-03-30 16:34:05 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-03-30 16:34:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:35 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:35 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:35 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:35 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:35 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:36 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:36 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:36 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:36 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:36 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:36 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:37 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:37 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:37 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:37 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:37 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:38 - DroneAI - INFO - Target unlocked
+2026-03-30 16:34:38 - DroneAI - INFO - Target unlocked
+2026-03-30 16:36:29 - DroneAI - INFO - System stopped
+2026-03-30 16:38:33 - DroneAI - INFO - System started
+2026-03-30 16:38:33 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-03-30 16:38:51 - DroneAI - INFO - System stopped
+2026-03-30 16:42:39 - DroneAI - INFO - System started
+2026-03-30 16:42:39 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-03-30 16:43:07 - DroneAI - INFO - Target unlocked
+2026-03-30 16:43:08 - DroneAI - INFO - Target unlocked
+2026-03-30 16:43:35 - DroneAI - INFO - System stopped
+2026-03-30 16:44:11 - DroneAI - INFO - System started
+2026-03-30 16:44:11 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-03-30 16:46:56 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:57 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:58 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:58 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:58 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:58 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:58 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:58 - DroneAI - INFO - Target unlocked
+2026-03-30 16:46:58 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:32 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:33 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:34 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:40 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:40 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:40 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:40 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:41 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:41 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:41 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:41 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:41 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:41 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:41 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:42 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:43 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:44 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:45 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:46 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:46 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:47 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:48 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:53 - DroneAI - INFO - Target unlocked
+2026-03-30 16:49:54 - DroneAI - INFO - Target unlocked
+2026-03-30 16:50:06 - DroneAI - INFO - System stopped
+2026-03-30 16:56:06 - DroneAI - INFO - System started
+2026-03-30 16:56:06 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-03-30 16:56:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:49 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:50 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:51 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:52 - DroneAI - INFO - Target unlocked
+2026-03-30 16:56:53 - DroneAI - INFO - Target unlocked
+2026-03-30 17:01:11 - DroneAI - INFO - System stopped
+2026-04-07 17:45:21 - DroneAI - INFO - System stopped
+2026-04-07 17:49:16 - DroneAI - INFO - System stopped
+2026-04-11 19:08:14 - DroneAI - INFO - System started
+2026-04-11 19:08:14 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-04-11 19:09:02 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:02 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:02 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:03 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:04 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:05 - DroneAI - INFO - Target unlocked
+2026-04-11 19:09:53 - DroneAI - INFO - System stopped
+2026-04-18 11:53:13 - DroneAI - INFO - System started
+2026-04-18 11:53:13 - DroneAI - INFO - Main loop — Q=quit R=unlock F=follow V=record P=profiler
+2026-04-18 11:55:04 - DroneAI - INFO - System stopped

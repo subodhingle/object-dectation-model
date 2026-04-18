@@ -105,22 +105,67 @@ class NanoDetDetector:
     def _postprocess(self, outputs, scale, pad_top, pad_left,
                      orig_h, orig_w) -> List[Tuple]:
         """
-        NanoDet-Plus output: (1, num_boxes, 4+num_classes)
-        Each row: [x1, y1, x2, y2, cls0_score, cls1_score, ...]
+        NanoDet-Plus DFL output: (1, 3598, 112)
+        112 = 32 distribution bins (4 sides x 8 bins) + 80 class scores
+        Decodes Distribution Focal Loss regression to xyxy boxes.
         """
         preds = outputs[0]
-        # Flatten batch dim if present
         while preds.ndim > 2:
-            preds = preds[0]
+            preds = preds[0]   # (3598, 112)
 
-        if preds.shape[-1] < 5:
+        num_classes = 80
+        reg_max     = 7        # 8 bins → reg_max+1
+        num_dist    = 4 * (reg_max + 1)   # 32
+
+        dist_preds  = preds[:, :num_dist]   # (N, 32)
+        cls_preds   = preds[:, num_dist:]   # (N, 80)
+
+        # Softmax over each group of (reg_max+1) bins
+        def softmax(x):
+            e = np.exp(x - x.max(axis=-1, keepdims=True))
+            return e / e.sum(axis=-1, keepdims=True)
+
+        # Reshape to (N, 4, reg_max+1), softmax, then weighted sum
+        dist_r = dist_preds.reshape(-1, 4, reg_max + 1)
+        dist_s = softmax(dist_r)
+        proj   = np.arange(reg_max + 1, dtype=np.float32)
+        dist_decoded = (dist_s * proj).sum(axis=-1)   # (N, 4) = [l, t, r, b]
+
+        # Build anchor grid for 416x416 input
+        # NanoDet-Plus uses strides [8, 16, 32]
+        strides = [8, 16, 32]
+        anchors = []
+        for stride in strides:
+            h_cells = INPUT_SIZE // stride
+            w_cells = INPUT_SIZE // stride
+            for y in range(h_cells):
+                for x in range(w_cells):
+                    anchors.append((x * stride + stride / 2,
+                                    y * stride + stride / 2))
+        anchors = np.array(anchors, dtype=np.float32)   # (3598, 2)
+
+        if len(anchors) != len(dist_decoded):
+            # Fallback: skip if anchor count mismatch
             return []
 
-        boxes  = preds[:, :4].copy()
-        scores = preds[:, 4:]
+        # Decode: cx - l, cy - t, cx + r, cy + b
+        stride_per_anchor = []
+        for stride in strides:
+            n = (INPUT_SIZE // stride) ** 2
+            stride_per_anchor.extend([stride] * n)
+        strides_arr = np.array(stride_per_anchor, dtype=np.float32)
 
-        class_ids = np.argmax(scores, axis=1)
-        confs     = scores[np.arange(len(scores)), class_ids]
+        x1 = anchors[:, 0] - dist_decoded[:, 0] * strides_arr
+        y1 = anchors[:, 1] - dist_decoded[:, 1] * strides_arr
+        x2 = anchors[:, 0] + dist_decoded[:, 2] * strides_arr
+        y2 = anchors[:, 1] + dist_decoded[:, 3] * strides_arr
+
+        boxes = np.stack([x1, y1, x2, y2], axis=1)   # (N, 4) in padded 416 space
+
+        # Class scores
+        scores_all = 1.0 / (1.0 + np.exp(-cls_preds))   # sigmoid
+        class_ids  = np.argmax(scores_all, axis=1)
+        confs      = scores_all[np.arange(len(scores_all)), class_ids]
 
         # Filter by confidence
         mask      = confs >= self.confidence
@@ -131,31 +176,29 @@ class NanoDetDetector:
         if len(boxes) == 0:
             return []
 
-        # Undo letterbox: remove padding offset then scale to original size
+        # Undo letterbox padding then scale to original frame
         boxes[:, 0] = (boxes[:, 0] - pad_left) / scale
         boxes[:, 1] = (boxes[:, 1] - pad_top)  / scale
         boxes[:, 2] = (boxes[:, 2] - pad_left) / scale
         boxes[:, 3] = (boxes[:, 3] - pad_top)  / scale
 
-        # Clamp to frame bounds
         boxes[:, [0, 2]] = np.clip(boxes[:, [0, 2]], 0, orig_w)
         boxes[:, [1, 3]] = np.clip(boxes[:, [1, 3]], 0, orig_h)
 
-        # NMS per class using positional args (works across all OpenCV versions)
+        # NMS per class
         detections = []
         for cls in np.unique(class_ids):
-            idx = np.where(class_ids == cls)[0]
-            b   = boxes[idx].tolist()
-            s   = confs[idx].tolist()
-            # Convert xyxy → xywh for NMSBoxes
+            idx  = np.where(class_ids == cls)[0]
+            b    = boxes[idx].tolist()
+            s    = confs[idx].tolist()
             xywh = [[x1, y1, x2 - x1, y2 - y1] for x1, y1, x2, y2 in b]
             keep = cv2.dnn.NMSBoxes(xywh, s, self.confidence, 0.45)
             if len(keep) == 0:
                 continue
             for k in np.array(keep).flatten():
-                x1, y1, x2, y2 = b[k]
+                x1b, y1b, x2b, y2b = b[k]
                 detections.append((
-                    int(x1), int(y1), int(x2), int(y2),
+                    int(x1b), int(y1b), int(x2b), int(y2b),
                     float(s[k]), int(cls)
                 ))
 

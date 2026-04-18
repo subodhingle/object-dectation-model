@@ -49,6 +49,7 @@ class FollowEngine:
         self.status     = "IDLE"
         self.lidar_enabled  = False   # set True at startup if LiDAR connected
         self._lidar_active  = False   # True when LiDAR is actually on-target this frame
+        self.direction      = "STABLE"
 
         # ── Bbox EMA state ────────────────────────────────────────────────────
         self._smooth_bbox: Optional[Tuple[float,float,float,float]] = None
@@ -142,20 +143,16 @@ class FollowEngine:
         if self.lidar_enabled and sensor_data:
             lidar_dist = sensor_data.get("lidar_dist", -1.0)
             lidar_ok   = sensor_data.get("lidar_ok",   False)
-            # On-target check: LiDAR beam (frame center) must be inside target bbox
             frame_cx, frame_cy = frame_w / 2, frame_h / 2
             on_target = (sx1 <= frame_cx <= sx2 and sy1 <= frame_cy <= sy2)
             if lidar_ok and lidar_dist > 0 and on_target:
-                # LiDAR validated — use real distance, ±2cm accuracy
                 err_dist = (lidar_dist - LIDAR_TARGET_DIST) / LIDAR_TARGET_DIST
                 err_dist = max(-1.0, min(1.0, err_dist))
                 self._lidar_active = True
             else:
-                # LiDAR not on target — fall back to bbox area
                 t_area   = (sx2 - sx1) * (sy2 - sy1)
                 err_dist = 0.15 - (t_area / (frame_w * frame_h))
         else:
-            # No LiDAR — bbox area proxy
             t_area   = (sx2 - sx1) * (sy2 - sy1)
             err_dist = 0.15 - (t_area / (frame_w * frame_h))
 
@@ -176,6 +173,23 @@ class FollowEngine:
         raw_yaw, raw_fwd, raw_vert = self.follower.compute_velocities(
             smooth_bbox, frame_w, frame_h
         )
+
+        # ── Adaptive scaling (from DroneVisionAI) ─────────────────────────────
+        # Scale output by error magnitude — large errors get bigger corrections
+        dx_px = tcx - frame_w / 2
+        dy_px = tcy - frame_h / 2
+        error_mag = (dx_px**2 + dy_px**2) ** 0.5
+        scale = min(1.5, max(0.5, error_mag / (frame_w * 0.3)))
+        raw_yaw  *= scale
+        raw_vert *= scale
+
+        # ── Direction label ───────────────────────────────────────────────────
+        if centered:
+            self.direction = "STABLE"
+        elif abs(dx_px) > abs(dy_px):
+            self.direction = "RIGHT" if dx_px > 0 else "LEFT"
+        else:
+            self.direction = "DOWN" if dy_px > 0 else "UP"
 
         # ── Slew rate limit ───────────────────────────────────────────────────
         slewed_yaw  = self._slew(raw_yaw,  self._prev_yaw,  MAX_SLEW_YAW,  dt)

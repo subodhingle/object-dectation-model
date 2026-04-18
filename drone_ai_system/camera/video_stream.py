@@ -219,4 +219,7 @@ class VideoStream:
         print("[VideoStream] Stopped")
 
     def __del__(self):
-        self.stop()
+        try:
+            self.stop()
+        except Exception:
+            pass

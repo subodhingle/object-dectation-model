@@ -9,7 +9,7 @@ CAMERA_HEIGHT = 720
 CAMERA_FPS    = 30
 
 # Detection Backend — "yolo" or "nanodet"
-DETECTOR_BACKEND = "nanodet"   # switch to "yolo" to revert
+DETECTOR_BACKEND = "yolo"   # yolo = GPU FP16 (recommended), nanodet = CPU ONNX
 
 # YOLO Detection Settings
 # After training completes, swap to the trained VisDrone model:
@@ -33,7 +33,7 @@ FACE_ENCODINGS_PATH = "data/known_faces/"
 
 # Tracking Settings
 MAX_AGE = 30  # Maximum frames to keep track without detection
-MIN_HITS = 3  # Minimum hits to confirm track
+MIN_HITS = 2  # Detections needed to confirm track (2 = faster lock, 3 = more stable)
 IOU_THRESHOLD_TRACKER = 0.3
 
 # PID Controller Settings — anti-oscillation tuned

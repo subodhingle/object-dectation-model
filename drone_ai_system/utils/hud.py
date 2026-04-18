@@ -18,6 +18,16 @@ DIM    = ( 80,  90, 100)
 BG     = ( 14,  15,  10)   # near-black teal
 PANEL  = ( 25,  30,  20)
 
+# ── Class name lookup (COCO + VisDrone) ───────────────────────────────────────
+_CLASS_NAMES = {
+    # COCO (YOLOv8 pretrained)
+    0:"person", 1:"bicycle", 2:"car", 3:"motorcycle", 4:"airplane",
+    5:"bus", 6:"train", 7:"truck", 8:"boat", 9:"traffic light",
+    10:"fire hydrant", 11:"stop sign", 14:"bird", 15:"cat", 16:"dog",
+    # VisDrone fine-tuned (class IDs 0-9 remapped)
+    # These overlap with COCO — VisDrone model uses its own ID space
+}
+
 
 def _alpha_blend(frame, overlay, alpha=0.7):
     """Blend overlay onto frame with alpha"""
@@ -410,10 +420,11 @@ class OptimisticHUD:
         # ── All tracks (soft cyan boxes) ──────────────────────────────────────
         for tr in tracks:
             if locked_track and tr['track_id'] == locked_track['track_id']:
-                continue   # drawn separately below
+                continue
             x1, y1, x2, y2 = tr['bbox']
+            cls_name = tr.get('class_name') or _CLASS_NAMES.get(tr.get('class'), "")
             cv2.rectangle(frame, (x1, y1), (x2, y2), DIM, 1)
-            cv2.putText(frame, f"ID {tr['track_id']}",
+            cv2.putText(frame, f"{cls_name} ID:{tr['track_id']}",
                         (x1, y1 - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.45, DIM, 1)
 
         # ── Locked target ─────────────────────────────────────────────────────
@@ -437,7 +448,9 @@ class OptimisticHUD:
             cv2.arrowedLine(frame, (cx, cy), (tcx, tcy), CYAN, 1, tipLength=0.15)
 
             # Label chip
-            label = f"LOCKED  ID:{locked_track['track_id']}"
+            cls_id   = locked_track.get('class')
+            cls_name = locked_track.get('class_name') or _CLASS_NAMES.get(cls_id, "") if cls_id is not None else ""
+            label = f"LOCKED  {cls_name}  ID:{locked_track['track_id']}"
             lw, lh = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)[0]
             draw_rounded_rect(frame, (x1, y1 - lh - 18), (x1 + lw + 12, y1 - 4),
                               BG, radius=6, alpha=0.8)
@@ -487,9 +500,9 @@ class OptimisticHUD:
         vel_bar("VERT", vert, 330, GOLD)
 
         # Keys hint
-        cv2.putText(frame, "CLICK=lock  R=unlock  F=follow  V=record  P=profile  Q=quit",
-                    (w // 2 - 230, h - 10),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.42, DIM, 1)
+        cv2.putText(frame, "CLICK=lock  R=unlock  F=follow  V=record  P=profile  O=online-learn  Q=quit",
+                    (w // 2 - 280, h - 10),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.38, DIM, 1)
 
         # ── "Did you mean?" suggestion ────────────────────────────────────────
         if self._suggestion:

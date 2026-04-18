@@ -93,7 +93,10 @@ def choose_camera() -> Tuple[int, int, int]:
 
     src, w, h, *_ = available[idx]
     if src == "url":
-        src = input("  Enter URL: ").strip()
+        print("  Enter full URL, e.g.:")
+        print("    rtsp://192.168.1.100/stream")
+        print("    http://192.168.1.100:81/stream")
+        src = input("  URL: ").strip()
         w, h = 1280, 720
     print(f"  → Camera {src} selected  ({w}x{h})\n")
     return src, w, h
