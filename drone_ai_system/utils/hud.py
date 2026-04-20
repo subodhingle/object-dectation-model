@@ -423,9 +423,13 @@ class OptimisticHUD:
                 continue
             x1, y1, x2, y2 = tr['bbox']
             cls_name = tr.get('class_name') or _CLASS_NAMES.get(tr.get('class'), "")
-            cv2.rectangle(frame, (x1, y1), (x2, y2), DIM, 1)
-            cv2.putText(frame, f"{cls_name} ID:{tr['track_id']}",
-                        (x1, y1 - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.45, DIM, 1)
+            # Show identity label if available, otherwise class name
+            face_label = tr.get('face_label')
+            display_label = face_label if face_label else f"{cls_name} ID:{tr['track_id']}"
+            label_color = GREEN if (face_label and tr.get('identity', 'Unknown') != 'Unknown') else DIM
+            cv2.rectangle(frame, (x1, y1), (x2, y2), label_color, 1)
+            cv2.putText(frame, display_label,
+                        (x1, y1 - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.45, label_color, 1)
 
         # ── Locked target ─────────────────────────────────────────────────────
         if locked_track:
@@ -447,10 +451,14 @@ class OptimisticHUD:
             cv2.circle(frame, (tcx, tcy), 5, GREEN, -1)
             cv2.arrowedLine(frame, (cx, cy), (tcx, tcy), CYAN, 1, tipLength=0.15)
 
-            # Label chip
+            # Label chip — show identity if available
             cls_id   = locked_track.get('class')
             cls_name = locked_track.get('class_name') or _CLASS_NAMES.get(cls_id, "") if cls_id is not None else ""
-            label = f"LOCKED  {cls_name}  ID:{locked_track['track_id']}"
+            face_label = locked_track.get('face_label')
+            if face_label:
+                label = f"LOCKED  {face_label}"
+            else:
+                label = f"LOCKED  {cls_name}  ID:{locked_track['track_id']}"
             lw, lh = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)[0]
             draw_rounded_rect(frame, (x1, y1 - lh - 18), (x1 + lw + 12, y1 - 4),
                               BG, radius=6, alpha=0.8)
@@ -500,8 +508,8 @@ class OptimisticHUD:
         vel_bar("VERT", vert, 330, GOLD)
 
         # Keys hint
-        cv2.putText(frame, "CLICK=lock  R=unlock  F=follow  V=record  P=profile  O=online-learn  Q=quit",
-                    (w // 2 - 280, h - 10),
+        cv2.putText(frame, "CLICK=lock  R=unlock  F=follow  V=record  P=profile  O=online-learn  I=face-recog  Q=quit",
+                    (w // 2 - 310, h - 10),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.38, DIM, 1)
 
         # ── "Did you mean?" suggestion ────────────────────────────────────────

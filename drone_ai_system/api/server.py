@@ -79,6 +79,12 @@ class OnlineLearningRequest(BaseModel):
 class TargetGroupRequest(BaseModel):
     group: str   # "Person", "Vehicle", "Two-Wheeler", "Anti-Drone", "All Objects"
 
+class FaceToggleRequest(BaseModel):
+    enabled: bool
+
+class FaceEnrollRequest(BaseModel):
+    name: str    # identity label e.g. "Atharva"
+
 
 # ── FastAPI app ───────────────────────────────────────────────────────────────
 app = FastAPI(
@@ -146,6 +152,9 @@ def get_tracks():
                 "class":      t.get("class_name", t.get("class")),
                 "bbox":       list(t["bbox"]),
                 "confidence": round(t.get("conf", 0.0), 3),
+                "identity":   t.get("identity", None),
+                "face_conf":  t.get("face_conf", None),
+                "face_label": t.get("face_label", None),
             }
             for t in tracks
         ],
@@ -283,9 +292,64 @@ def online_learning_status():
     }
 
 
+# ── Face Recognition ─────────────────────────────────────────────────────────
+@app.get("/faces", tags=["Face Recognition"])
+def get_faces():
+    """List all enrolled identities."""
+    sys = _require_system()
+    ids = sys._face_pipeline.list_identities()
+    counts = {name: sum(1 for n in sys._face_pipeline.db._names if n == name)
+              for name in ids}
+    return {
+        "enabled":    sys._face_pipeline.enabled,
+        "identities": ids,
+        "counts":     counts,
+        "total_embeddings": sys._face_pipeline.db.embedding_count,
+    }
+
+
+@app.post("/faces/toggle", tags=["Face Recognition"])
+def toggle_face_recog(req: FaceToggleRequest):
+    """Enable or disable face recognition."""
+    sys = _require_system()
+    if req.enabled != sys._face_pipeline.enabled:
+        sys._face_pipeline.toggle()
+    return {"face_recog_enabled": sys._face_pipeline.enabled}
+
+
+@app.delete("/faces/{name}", tags=["Face Recognition"])
+def delete_face(name: str):
+    """Remove an enrolled identity by name."""
+    sys = _require_system()
+    ids = sys._face_pipeline.list_identities()
+    if name not in ids:
+        raise HTTPException(404, f"Identity '{name}' not found")
+    sys._face_pipeline.remove_identity(name)
+    return {"removed": name, "remaining": sys._face_pipeline.list_identities()}
+
+
+@app.get("/faces/status", tags=["Face Recognition"])
+def face_status():
+    """Current face recognition status and last recognised identities."""
+    sys = _require_system()
+    with sys._lock:
+        tracks = list(sys._last_tracks)
+    recognised = [
+        {"track_id": t["track_id"], "identity": t["identity"],
+         "face_conf": t["face_conf"], "face_label": t["face_label"]}
+        for t in tracks
+        if t.get("identity") and t["identity"] != "Unknown"
+    ]
+    return {
+        "enabled":     sys._face_pipeline.enabled,
+        "identities":  sys._face_pipeline.list_identities(),
+        "recognised":  recognised,
+    }
+
+
 # ── MJPEG video stream ────────────────────────────────────────────────────────
 def _frame_generator():
-    """Yields MJPEG frames from the live camera."""
+    """Yields MJPEG frames from the live camera with identity labels."""
     sys = _system
     if sys is None:
         return
@@ -294,20 +358,31 @@ def _frame_generator():
         if not ret or frame is None:
             time.sleep(0.033)
             continue
-        # Draw minimal overlay on stream
         with sys._lock:
             tracks = list(sys._last_tracks)
         locked = sys._lock_system.get_locked_track(tracks)
         for t in tracks:
-            x1, y1, x2, y2 = t["bbox"]
-            col = (0, 255, 0) if locked and t["track_id"] == locked["track_id"] else (100,100,100)
-            cv2.rectangle(frame, (x1,y1), (x2,y2), col, 2)
-            cv2.putText(frame, f"{t.get('class_name','?')} {t['track_id']}",
-                        (x1, y1-6), cv2.FONT_HERSHEY_SIMPLEX, 0.5, col, 1)
-        _, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 70])
+            x1, y1, x2, y2 = [int(v) for v in t["bbox"]]
+            is_locked = locked and t["track_id"] == locked["track_id"]
+            identity  = t.get("identity")
+            label     = t.get("face_label") or t.get("class_name", "?")
+
+            # Box colour: gold=locked known, green=known, cyan=unknown person, grey=other
+            if is_locked:
+                col = (0, 215, 255)   # gold
+            elif identity and identity != "Unknown":
+                col = (71, 255, 105)  # green
+            else:
+                col = (100, 100, 100) # grey
+
+            cv2.rectangle(frame, (x1, y1), (x2, y2), col, 2)
+            cv2.putText(frame, label, (x1, y1 - 6),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, col, 1)
+
+        _, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
         yield (b"--frame\r\nContent-Type: image/jpeg\r\n\r\n"
                + buf.tobytes() + b"\r\n")
-        time.sleep(0.033)   # ~30fps
+        time.sleep(0.033)
 
 
 @app.get("/stream", tags=["Video"])

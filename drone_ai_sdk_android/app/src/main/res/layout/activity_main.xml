@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0A0F1E">
+
+    <!-- Live video stream -->
+    <WebView
+        android:id="@+id/videoView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"
+        android:background="#000000"/>
+
+    <!-- Status bar -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:text="Connecting..."
+        android:textColor="#00E5FF"
+        android:textSize="14sp"
+        android:fontFamily="monospace"
+        android:background="#1A1F2E"/>
+
+    <!-- Track list -->
+    <TextView
+        android:id="@+id/tvTracks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp"
+        android:text="No tracks"
+        android:textColor="#69FF47"
+        android:textSize="12sp"
+        android:fontFamily="monospace"
+        android:background="#0F1420"
+        android:scrollbars="vertical"/>
+
+    <!-- Control buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#1A1F2E">
+
+        <Button
+            android:id="@+id/btnLock"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="AUTO LOCK"
+            android:textSize="11sp"
+            android:backgroundTint="#00E5FF"
+            android:textColor="#000000"/>
+
+        <Button
+            android:id="@+id/btnUnlock"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="UNLOCK"
+            android:textSize="11sp"
+            android:backgroundTint="#FFD700"
+            android:textColor="#000000"/>
+
+        <Button
+            android:id="@+id/btnFollow"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="FOLLOW: OFF"
+            android:textSize="11sp"
+            android:backgroundTint="#69FF47"
+            android:textColor="#000000"/>
+
+        <Button
+            android:id="@+id/btnLand"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="LAND"
+            android:textSize="11sp"
+            android:backgroundTint="#FF4444"
+            android:textColor="#FFFFFF"/>
+
+    </LinearLayout>
+
+</LinearLayout>

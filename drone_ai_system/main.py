@@ -23,6 +23,7 @@ from config.settings import (
     DISPLAY_VIDEO, DISPLAY_FPS,
     LOG_LEVEL, LOG_FILE,
     TEST_MODE, LIDAR_ENABLED,
+    FACE_RECOG_ENABLED, FACE_RECOG_SKIP_FRAMES,
 )
 from camera.video_stream import VideoStream
 from camera.camera_selector import choose_camera as _choose_camera
@@ -44,6 +45,7 @@ from utils.profiler import Profiler
 from sensors.sensor_hub import SensorHub
 from training.online_trainer import OnlineTrainer, OnlineTrainerConfig
 from api.server import start_api_server
+from detection.face_recognition_pipeline import FaceRecognitionPipeline
 
 
 class DroneAISystem:
@@ -119,6 +121,13 @@ class DroneAISystem:
         self._detect_frame    = None
         self._last_detections = []
         self._last_tracks     = []
+
+        # ── Face Recognition Pipeline ─────────────────────────────────────────
+        self._face_pipeline = FaceRecognitionPipeline(
+            db_path = FACE_ENCODINGS_PATH.rstrip("/\\") + "/face_db.npz",
+            device  = DEVICE,
+            enabled = FACE_RECOG_ENABLED,
+        )
 
     def start(self):
         self.video_stream.start()
@@ -201,6 +210,10 @@ class DroneAISystem:
                         raw_tracks = [t for t in raw_tracks if t['class'] in class_ids]
                     # Apply ReID — remap to persistent IDs (~0.3ms)
                     tracks = self._reid.update(raw_tracks, frame)
+                    # ── Face Recognition (person-only, frame-skipped) ─────────
+                    # Runs only on person tracks, every N frames, non-blocking.
+                    # Injects: identity, face_conf, face_label into each track.
+                    tracks = self._face_pipeline.process(frame, tracks)
                     # Build detections tuple list for filter_detections compatibility
                     detections = [(t['bbox'][0], t['bbox'][1], t['bbox'][2], t['bbox'][3],
                                    t['conf'], t['class']) for t in tracks]
@@ -362,6 +375,20 @@ class DroneAISystem:
                 cv2.putText(frame, ot_txt, (10, frame.shape[0] - 90),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.45, ot_col, 1)
 
+                # Face recognition status badge
+                fr_ids = self._face_pipeline.list_identities()
+                if not self._face_pipeline.enabled:
+                    fr_txt = "FACE RECOG: OFF  [I to enable]"
+                    fr_col = (80, 90, 100)
+                elif not fr_ids:
+                    fr_txt = "FACE RECOG: ON  (no faces enrolled)"
+                    fr_col = (0, 215, 255)
+                else:
+                    fr_txt = f"FACE RECOG: ON  identities:{len(fr_ids)}  [{', '.join(fr_ids[:3])}{'...' if len(fr_ids)>3 else ''}]"
+                    fr_col = (71, 255, 105)
+                cv2.putText(frame, fr_txt, (10, frame.shape[0] - 110),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.45, fr_col, 1)
+
                 if self._recorder.recording:
                     self._recorder.write(frame, tracks, locked_track,
                                          velocities, sensor_snap)
@@ -408,6 +435,8 @@ class DroneAISystem:
                 else:
                     self._online_trainer.stop()
                     print("[OnlineLearning] DISABLED — using original model")
+            elif key == ord('i'):
+                self._face_pipeline.toggle()
 
     def stop(self):
         self.running = False
@@ -415,6 +444,7 @@ class DroneAISystem:
         self._remote.stop()
         self._sensor_hub.stop()
         self._online_trainer.stop()
+        self._face_pipeline.stop()
         if self._recorder.recording:
             self._recorder.stop()
         if self.swarm_node:
